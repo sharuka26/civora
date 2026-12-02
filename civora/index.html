@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="Civora — Tamil Nadu Government Opportunity Discovery Platform. Personalised schemes, TNPSC exams, public jobs, document wallet, and deadlines." />
+  <title>Civora — Tamil Nadu Government Opportunity Discovery Platform</title>
+
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Single Comprehensive Stylesheet -->
+  <link rel="stylesheet" href="css/civora.css" />
+</head>
+<body>
+
+  <div id="app-root">
+
+    <!-- -------------------------------------------------------------
+         1. AUTHENTICATION SCREENS CONTAINER (Login / Register - No Sidebar)
+    ------------------------------------------------------------- -->
+    <div id="auth-screen-container" class="auth-page-wrapper" style="display: flex;">
+      <header class="auth-header-bar">
+        <div class="brand-logo-container">
+          <span class="brand-emblem-badge">TN</span>
+          <span>civora</span>
+        </div>
+        <div style="font-size: 0.85rem; opacity: 0.9;">Official Opportunity Portal</div>
+      </header>
+
+      <main class="auth-card-container" id="auth-card-render">
+        <!-- Rendered dynamically by app.js (Login / Register form) -->
+      </main>
+    </div>
+
+    <!-- -------------------------------------------------------------
+         2. ONBOARDING SCREEN CONTAINER (Eligibility Collector - No Sidebar)
+    ------------------------------------------------------------- -->
+    <div id="onboarding-screen-container" class="onboarding-page-wrapper" style="display: none;">
+      <header class="auth-header-bar">
+        <div class="brand-logo-container">
+          <span class="brand-emblem-badge">TN</span>
+          <span>civora</span>
+        </div>
+        <div style="font-size: 0.85rem; opacity: 0.9;">One-Time Citizen Eligibility Setup</div>
+      </header>
+
+      <main id="onboarding-card-render">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+
+    <!-- -------------------------------------------------------------
+         3. AUTHENTICATED DASHBOARD CONTAINER (With Persistent Sidebar)
+    ------------------------------------------------------------- -->
+    <div id="dashboard-screen-container" class="dashboard-layout" style="display: none;">
+
+      <!-- Sidebar Navigation (Only visible post-onboarding) -->
+      <aside class="app-sidebar" id="app-sidebar-element">
+        <div class="sidebar-header">
+          <div class="brand-logo-container">
+            <span class="brand-emblem-badge">TN</span>
+            <span>civora</span>
+          </div>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li>
+            <a class="menu-item-link active" data-view="home" href="#">
+              <span class="menu-item-icon">🏠</span>
+              <span>Home</span>
+            </a>
+          </li>
+          <li>
+            <a class="menu-item-link" data-view="profile" href="#">
+              <span class="menu-item-icon">👤</span>
+              <span>Profile</span>
+            </a>
+          </li>
+          <li>
+            <a class="menu-item-link" data-view="schemes" href="#">
+              <span class="menu-item-icon">🏛️</span>
+              <span>TN Schemes</span>
+            </a>
+          </li>
+          <li>
+            <a class="menu-item-link" data-view="exams" href="#">
+              <span class="menu-item-icon">📝</span>
+              <span>TN Exams</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a class="menu-item-link" data-view="jobs" href="#">
+              <span class="menu-item-icon">💼</span>
+              <span class="menu-item-text">Govt Jobs</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a class="menu-item-link" data-view="govt-updates" href="#">
+              <span class="menu-item-icon">📢</span>
+              <span class="menu-item-text">Govt Updates</span>
+              <span class="badge-counter" style="background:#10B981; color:#fff; display:inline-block; font-size:0.65rem; padding:0.15rem 0.4rem; border-radius:10px;">8 NEW</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a class="menu-item-link" data-view="saved" href="#">
+              <span class="menu-item-icon">🔖</span>
+              <span class="menu-item-text">Saved Items</span>
+            </a>
+          </li>
+          <li class="menu-item">
+            <a class="menu-item-link" data-view="ai-assistant" href="#">
+              <span class="menu-item-icon">🤖</span>
+              <span>AI Assistant</span>
+            </a>
+          </li>
+          <li>
+            <a class="menu-item-link" data-view="wallet" href="#">
+              <span class="menu-item-icon">📁</span>
+              <span>Document Wallet</span>
+            </a>
+          </li>
+          <li>
+            <a class="menu-item-link" data-view="calendar" href="#">
+              <span class="menu-item-icon">📅</span>
+              <span>Calendar</span>
+            </a>
+          </li>
+          <li>
+            <a class="menu-item-link" data-view="notifications" href="#">
+              <span class="menu-item-icon">🔔</span>
+              <span>Notifications</span>
+              <span class="badge-counter" id="header-notif-count" style="display: none;">0</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="sidebar-footer">
+          <div class="user-mini-card">
+            <div class="user-avatar-circle" id="header-user-avatar">C</div>
+            <div class="user-info-text">
+              <div class="user-info-name" id="header-user-name">Citizen User</div>
+              <div class="user-info-district" id="header-user-district">Chennai</div>
+            </div>
+            <button class="icon-button" id="sidebar-logout-btn" title="Sign Out of Civora" style="margin-left: auto; color: #EF4444; font-size: 1.15rem; background: rgba(239,68,68,0.08); border-radius: 8px;">🚪</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Dashboard Main View Wrapper -->
+      <div class="dashboard-main">
+        <!-- Top Sticky Header -->
+        <header class="main-top-header">
+          <button class="mobile-nav-toggle" id="mobile-nav-toggle-btn" aria-label="Toggle Navigation">☰</button>
+          <div class="mobile-brand-title">
+            <span class="brand-emblem-badge" style="width: 28px; height: 28px; font-size: 0.75rem;">TN</span>
+            <span style="font-weight: 800; font-size: 1.1rem; color: var(--plum-primary); letter-spacing: -0.5px;">civora</span>
+          </div>
+
+          <div class="header-actions">
+            <button class="icon-button" id="header-monitor-btn" title="System Health & Live Monitoring" style="position: relative;">
+              ⚡
+              <span style="position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: #10B981; box-shadow: 0 0 6px #10B981;"></span>
+            </button>
+            <button class="icon-button" id="header-theme-toggle-btn" title="Toggle Dark/Light Mode">🌙</button>
+            <button class="icon-button" id="header-logout-btn" title="Sign Out">🚪</button>
+          </div>
+        </header>
+
+        <!-- Dynamic Main Content Area -->
+        <main class="page-content-view" id="main-view-render-area">
+          <!-- Views rendered by app.js -->
+        </main>
+      </div>
+
+      <!-- Sidebar Mobile Overlay Backdrop -->
+      <div class="sidebar-overlay" id="mobile-sidebar-overlay"></div>
+
+    </div>
+
+    <!-- -------------------------------------------------------------
+         MODAL DIALOG & TOAST CONTAINERS
+    ------------------------------------------------------------- -->
+    <div class="modal-backdrop" id="app-modal-backdrop">
+      <div class="modal-window" id="app-modal-content">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+
+    <div class="toast-container" id="toast-notification-container"></div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

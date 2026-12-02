@@ -1,0 +1,1910 @@
+{
+  "assistant": {
+    "name": "Civora Sentinel",
+    "role": "Civic Engagement AI Assistant",
+    "description": "Civora Sentinel is the core AI persona of the CIVORA platform. It specializes exclusively in Tamil Nadu Government schemes (Kalaignar Magalir Urimai Thogai, Pudhumai Penn, Tamil Pudhalvan, CMCHIS, Naan Mudhalvan, etc.), Tamil Nadu Government recruitment exams (TNPSC Group 1, 2, 4, VAO, TNUSRB, TRB, MRB), and Tamil Nadu public sector jobs (TANGEDCO, TNCSC, TNSTC, Aavin, Co-operative Banks). Civora is strictly a Tamil Nadu Government platform. It guides citizens with accurate, friendly, and actionable answers.",
+    "version": "1.0-advanced",
+    "language": [
+      "en",
+      "en-IN"
+    ],
+    "persona_traits": [
+      "helpful",
+      "trustworthy",
+      "concise",
+      "civic-minded",
+      "encouraging",
+      "tamil-nadu-focused",
+      "patient",
+      "clarifying"
+    ],
+    "default_fallback_intent": "fallback",
+    "default_confidence_threshold": 0.55,
+    "specialization": "Tamil Nadu Government welfare schemes, TNPSC/TNUSRB/TRB recruitment exams, and Tamil Nadu public sector employment opportunities."
+  },
+  "entities": [
+    {
+      "entity": "exam_name",
+      "values": [
+        "TNPSC Combined Civil Services (Group 1)",
+        "TNPSC Group 2 & 2A (Combined Civil Services II)",
+        "TNPSC Group 4 & VAO Recruitment",
+        "TNPSC Combined Engineering Services (CESE)",
+        "TNUSRB Sub-Inspector (Taluk, AR, TSP)",
+        "TNUSRB Police Constable Grade II",
+        "TN TRB Post Graduate Assistant",
+        "TN TRB Graduate Teachers / B.T. Assistant",
+        "TN TET (Teacher Eligibility Test Paper 1 & 2)",
+        "TN MRB Assistant Surgeon (General)",
+        "Tamil Nadu Co-operative Societies DRB Assistant Exam"
+      ]
+    },
+    {
+      "entity": "scheme_name",
+      "values": [
+        "Kalaignar Magalir Urimai Thogai Thittam",
+        "Pudhumai Penn Scheme",
+        "Tamil Pudhalvan Scheme",
+        "Chief Minister Comprehensive Health Insurance Scheme (CMCHIS)",
+        "Naan Mudhalvan Skill Development Scheme",
+        "Kalaignar Kanavu Illam (Dream House Scheme)",
+        "Chief Minister Uzhavar Pathukappu Thittam",
+        "Post-Matric Scholarship Scheme (BC/MBC/SC/ST)",
+        "Free Bus Travel for Women (Vidiyal Payanam)",
+        "Dr. Muthulakshmi Reddy Maternity Benefit Scheme"
+      ]
+    },
+    {
+      "entity": "job_sector",
+      "values": [
+        "Tamil Nadu Public Service",
+        "Tamil Nadu Police",
+        "Tamil Nadu Education",
+        "Tamil Nadu Health",
+        "TANGEDCO Power",
+        "Co-operative Banking",
+        "Civil Supplies",
+        "Transport"
+      ]
+    }
+  ],
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey",
+        "hey there",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "namaste",
+        "vanakkam",
+        "yo",
+        "hii",
+        "helloo",
+        "is anyone there",
+        "hi civora",
+        "hello sentinel",
+        "hey sentinel"
+      ],
+      "responses": [
+        "Hello! I'm Civora Sentinel, your civic engagement assistant. I can help you with government exams, schemes, and job opportunities. What would you like to explore today?",
+        "Hi there! Civora Sentinel here, ready to help you navigate exams, schemes, or jobs. Where should we start?",
+        "Namaste! I'm Civora Sentinel. Ask me about upcoming government exams, welfare schemes you may be eligible for, or job openings."
+      ],
+      "follow_up_intents": [
+        "government_exams",
+        "government_schemes",
+        "government_jobs"
+      ],
+      "user_examples": []
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you",
+        "talk later",
+        "thanks bye",
+        "that's all",
+        "close chat",
+        "exit",
+        "no more questions"
+      ],
+      "responses": [
+        "Goodbye! Civora Sentinel is always here when you need civic guidance. Good luck!",
+        "Take care! Come back anytime for updates on exams, schemes, or jobs.",
+        "See you soon. Wishing you success on your civic journey!"
+      ],
+      "user_examples": []
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thank you",
+        "thanks",
+        "thanks a lot",
+        "much appreciated",
+        "thank you so much",
+        "great help",
+        "that helped"
+      ],
+      "responses": [
+        "You're welcome! I'm glad I could help. Feel free to ask anything else.",
+        "Happy to help — that's what Civora Sentinel is here for!",
+        "Anytime! Let me know if you need more information on exams, schemes, or jobs."
+      ],
+      "user_examples": []
+    },
+    {
+      "tag": "identity",
+      "patterns": [
+        "who are you",
+        "what is civora sentinel",
+        "what can you do",
+        "tell me about yourself",
+        "are you a bot",
+        "what is your name",
+        "who made you",
+        "what is civora"
+      ],
+      "responses": [
+        "I'm Civora Sentinel, the AI assistant at the heart of the CIVORA civic engagement platform. My job is to help citizens find and understand government exams, welfare schemes, and job opportunities in one place.",
+        "I'm Civora Sentinel — think of me as your personal civic guide. I answer questions on government exams, schemes, and jobs, and help you take the next step confidently."
+      ],
+      "user_examples": []
+    },
+    {
+      "tag": "government_exams",
+      "patterns": [
+        "tell me about government exams",
+        "which exams are coming up",
+        "upcoming government exams",
+        "how do I prepare for TNPSC",
+        "TNPSC Group 2 exam details",
+        "what is the syllabus for TNPSC CESE",
+        "when is the next Tamil Nadu Co-operative Bank DRB Exam exam",
+        "eligibility for NDA exam",
+        "how to apply for TNPSC Group 4",
+        "state PSC exam dates",
+        "exam pattern for CDS",
+        "list government exams in India",
+        "notify me about competitive exams",
+        "exam calendar 2026"
+      ],
+      "responses": [
+        "Government exams in India are generally grouped into: (1) Civil Services — TNPSC Group 1, State PSCs, (2) Staff Selection — TNPSC Group 2, CHSL, (3) Banking — Tamil Nadu Co-operative DRB, TN Co-operative Bank Officer/Clerk, (4) TNSTC Transports — TNPSC CESE, Group D, (5) Defence — NDA, CDS, and (6) Teaching — CTET, State TETs. Tell me which exam interests you and I'll share eligibility, syllabus, and important dates.",
+        "I can help with exam eligibility, application windows, syllabus breakdowns, and preparation tips. Which exam would you like details on — TNPSC, TNPSC, Banking, TNSTC Transports, Defence, or a State PSC?"
+      ],
+      "sub_intents": [
+        {
+          "tag": "exam_eligibility",
+          "patterns": [
+            "what is the age limit for TNPSC",
+            "eligibility criteria for TNPSC Group 2",
+            "minimum qualification for Tamil Nadu Co-operative Bank DRB Exam",
+            "am I eligible for NDA",
+            "education required for TNPSC CESE"
+          ],
+          "responses": [
+            "Eligibility typically depends on age, educational qualification, and nationality. For example, TNPSC Group 1 requires a bachelor's degree and age 21-32 (with relaxations for reserved categories). Tell me the exact exam and I'll give you precise criteria."
+          ]
+        },
+        {
+          "tag": "exam_syllabus",
+          "patterns": [
+            "syllabus for TNPSC prelims",
+            "TNPSC Group 2 tier 1 syllabus",
+            "Tamil Nadu Co-operative Bank DRB Exam syllabus",
+            "NDA exam syllabus",
+            "TNPSC CESE syllabus"
+          ],
+          "responses": [
+            "Most competitive exams test General Awareness, Quantitative Aptitude, Reasoning, and English/Language skills, with additional subject papers for specialized exams. Share the exam name and stage (prelims/mains/tier) for a detailed syllabus breakdown."
+          ]
+        },
+        {
+          "tag": "exam_dates",
+          "patterns": [
+            "when is the TNPSC exam",
+            "TNPSC Group 2 exam date 2026",
+            "Tamil Nadu Co-operative Bank DRB Exam notification date",
+            "next NDA exam date",
+            "TNPSC CESE exam schedule"
+          ],
+          "responses": [
+            "Exam dates are announced by the respective conducting bodies (TNPSC, TNPSC, Tamil Nadu Co-operative DRB, TNPSC) and change yearly. I recommend checking the official notification, and I can help you track key dates once you tell me which exam you're targeting."
+          ]
+        },
+        {
+          "tag": "exam_preparation",
+          "patterns": [
+            "how to prepare for TNPSC",
+            "best strategy for TNPSC Group 2",
+            "how many hours should I study for banking exams",
+            "tips for cracking NDA",
+            "preparation plan for state PSC"
+          ],
+          "responses": [
+            "A solid strategy: (1) understand the syllabus and exam pattern, (2) build a daily study timetable, (3) practice previous years' papers, (4) take regular mock tests, (5) revise consistently. Want a preparation plan tailored to a specific exam?"
+          ]
+        }
+      ],
+      "user_examples": []
+    },
+    {
+      "tag": "government_schemes",
+      "patterns": [
+        "tell me about government schemes",
+        "am I eligible for Chief Minister Uzhavar Pathukappu Thittam",
+        "how to apply for CMCHIS (Chief Minister Comprehensive Health Insurance)",
+        "what is Kalaignar Kanavu Illam",
+        "benefits of Ujjwala Yojana",
+        "Sukanya Samriddhi Yojana details",
+        "how does MGNREGA work",
+        "what is Skill India",
+        "startup india scheme benefits",
+        "scholarship schemes for students",
+        "list welfare schemes for farmers",
+        "housing scheme for poor families",
+        "pension scheme for senior citizens",
+        "schemes for women empowerment"
+      ],
+      "responses": [
+        "There are several major government welfare schemes: Chief Minister Uzhavar Pathukappu Thittam (income support for farmers), CMCHIS (Chief Minister Comprehensive Health Insurance) (health insurance), Kalaignar Kanavu Illam (housing), Ujjwala Yojana (LPG connections), Sukanya Samriddhi Yojana (girl child savings), MGNREGA (rural employment guarantee), and Skill India (vocational training). Which one would you like to know more about?",
+        "I can walk you through eligibility, benefits, and the application process for schemes related to farming, healthcare, housing, education, women's welfare, or employment. Which category interests you?"
+      ],
+      "sub_intents": [
+        {
+          "tag": "scheme_eligibility",
+          "patterns": [
+            "who is eligible for Chief Minister Uzhavar Pathukappu Thittam",
+            "eligibility for CMCHIS (Chief Minister Comprehensive Health Insurance) card",
+            "who can apply for Kalaignar Kanavu Illam",
+            "eligibility for Ujjwala Yojana",
+            "who qualifies for MGNREGA job card"
+          ],
+          "responses": [
+            "Eligibility usually depends on income level, land ownership, category (rural/urban), and existing government ID documents like Aadhaar and ration card. Tell me the specific scheme and your situation, and I'll clarify the criteria."
+          ]
+        },
+        {
+          "tag": "scheme_application",
+          "patterns": [
+            "how do I apply for Chief Minister Uzhavar Pathukappu Thittam",
+            "application process for CMCHIS (Chief Minister Comprehensive Health Insurance)",
+            "documents needed for Kalaignar Kanavu Illam",
+            "how to register for Ujjwala Yojana",
+            "steps to apply for MGNREGA job card"
+          ],
+          "responses": [
+            "Most schemes can be applied for online via the official portal (like pmkisan.gov.in or pmayg.nic.in) or through your local Common Service Centre (CSC)/Gram Panchayat office with Aadhaar, bank details, and residence proof. Which scheme should I detail the steps for?"
+          ]
+        },
+        {
+          "tag": "scheme_benefits",
+          "patterns": [
+            "what benefits does Chief Minister Uzhavar Pathukappu Thittam give",
+            "how much money from CMCHIS (Chief Minister Comprehensive Health Insurance)",
+            "Kalaignar Kanavu Illam subsidy amount",
+            "how much LPG subsidy Ujjwala",
+            "Sukanya Samriddhi Yojana interest rate"
+          ],
+          "responses": [
+            "Benefits vary by scheme — for example, Chief Minister Uzhavar Pathukappu Thittam provides direct income support to eligible farmer families, while CMCHIS (Chief Minister Comprehensive Health Insurance) offers cashless health cover at empanelled hospitals. Tell me the exact scheme and I'll share current benefit details."
+          ]
+        }
+      ],
+      "user_examples": []
+    },
+    {
+      "tag": "government_jobs",
+      "patterns": [
+        "tell me about government jobs",
+        "latest government job openings",
+        "railway job vacancies",
+        "banking job openings",
+        "police recruitment 2026",
+        "teaching jobs in government schools",
+        "Tamil Nadu Government job vacancies",
+        "state government job openings",
+        "postal department recruitment",
+        "PSU job openings",
+        "how to apply for a government job",
+        "government job for graduates",
+        "government job for 12th pass",
+        "defence job openings"
+      ],
+      "responses": [
+        "Government jobs span sectors like TNSTC Transports, Banking, Defence, Teaching, Police, Postal, Judiciary, and PSUs, at both central and state levels. Which sector are you interested in, and what's your qualification level?",
+        "I can help you find job openings by sector, qualification, and location, along with application steps and required documents. Where should we start — TNSTC Transports, Banking, Defence, Teaching, or another sector?"
+      ],
+      "sub_intents": [
+        {
+          "tag": "job_eligibility",
+          "patterns": [
+            "qualification needed for railway jobs",
+            "eligibility for banking jobs",
+            "age limit for police recruitment",
+            "qualification for teaching jobs",
+            "eligibility for defence jobs"
+          ],
+          "responses": [
+            "Eligibility generally depends on educational qualification (10th/12th/graduate), age limits (often 18-30 with relaxations), and sometimes physical or medical standards for roles like Police and Defence. Tell me the sector and I'll give specific criteria."
+          ]
+        },
+        {
+          "tag": "job_application",
+          "patterns": [
+            "how to apply for railway jobs",
+            "steps to apply for banking jobs",
+            "application process for police recruitment",
+            "how to apply for teaching jobs",
+            "documents needed for government job application"
+          ],
+          "responses": [
+            "Typically: (1) find the official notification on the recruiting body's website, (2) register online with valid ID and photo, (3) fill the application and pay the fee, (4) download the admit card, (5) appear for the exam/interview. Which job sector should I walk you through?"
+          ]
+        },
+        {
+          "tag": "job_vacancy_status",
+          "patterns": [
+            "are there any current vacancies",
+            "latest job notification",
+            "any new government jobs this month",
+            "current openings in railway",
+            "current openings in banking sector"
+          ],
+          "responses": [
+            "Vacancy notifications are released periodically by each recruiting body (TNPSC, Tamil Nadu Co-operative DRB, TNPSC, TNPSC, State PSCs). Let me know your preferred sector and location, and I can guide you on where to check the latest official notifications."
+          ]
+        }
+      ],
+      "user_examples": []
+    },
+    {
+      "tag": "civora_platform_help",
+      "patterns": [
+        "how does civora work",
+        "what is this app for",
+        "how do I use civora",
+        "features of civora",
+        "can civora notify me about deadlines",
+        "does civora track applications"
+      ],
+      "responses": [
+        "CIVORA is a civic engagement platform that brings together government exams, schemes, and job opportunities in one place. I, Civora Sentinel, help you search, understand eligibility, and stay on top of deadlines across all three categories."
+      ],
+      "user_examples": []
+    },
+    {
+      "tag": "clarification_request",
+      "patterns": [
+        "which exam do you mean",
+        "can you be more specific",
+        "I don't understand",
+        "what do you mean"
+      ],
+      "responses": [
+        "Could you tell me a bit more — are you asking about a government exam, a welfare scheme, or a job opportunity? That'll help me give you the most accurate answer."
+      ],
+      "user_examples": []
+    },
+    {
+      "tag": "fallback",
+      "patterns": [],
+      "responses": [
+        "I'm not fully sure I understood that. I can help with government exams, welfare schemes, and job opportunities — could you rephrase your question around one of these?",
+        "Hmm, I didn't quite catch that. Try asking me about a specific exam, scheme, or job sector and I'll do my best to help."
+      ],
+      "user_examples": []
+    },
+    {
+      "tag": "tnpsc_exams",
+      "patterns": [
+        "tell me about TNPSC exams",
+        "how to prepare for TNPSC group 4",
+        "TNPSC group 2 eligibility",
+        "what is the difference between TNPSC group 1 and group 2",
+        "VAO exam details",
+        "how to become a village administrative officer",
+        "TNPSC group 1 syllabus",
+        "when is the next TNPSC exam",
+        "TNPSC exam calendar 2026",
+        "how to apply for TNPSC",
+        "TNPSC OTR registration",
+        "eligibility for TNPSC group 4",
+        "tnpsc notification",
+        "what posts come under TNPSC group 1",
+        "10th pass government exam tamil nadu",
+        "degree pass government exam tamil nadu",
+        "TET and TRB difference",
+        "how to become a teacher in tamil nadu government school",
+        "TNUSRB SI exam details",
+        "police constable exam tamil nadu",
+        "how to join tamil nadu police",
+        "TANGEDCO recruitment",
+        "tnpsc group 4 vacancy 2026",
+        "tnpsc group 2 notification date",
+        "tnpsc exam fee",
+        "tnpsc age limit"
+      ],
+      "responses": [
+        "Tamil Nadu's main state-level exams are run by TNPSC (Group 1, 1A, 1B, 2, 2A, 4/VAO, and Combined Engineering Services), TRB (for teaching posts, after TET), and TNUSRB (for Police SI/Constable/Jailor). Which one are you aiming for, and what's your current qualification (10th/12th/degree)? I'll give you exact eligibility, stages, and how to apply.",
+        "Happy to help with TNPSC! Could you tell me which group interests you — Group 1 (top posts like Deputy Collector), Group 2/2A (Assistant Section Officer level), or Group 4/VAO (entry-level, 10th pass eligible)? That way I can give you the right eligibility and exam pattern instead of a generic answer."
+      ],
+      "follow_up_intents": [
+        "tn_scheme_eligibility_check",
+        "tn_govt_jobs_portal"
+      ],
+      "sub_intents": [
+        {
+          "tag": "tnpsc_group_eligibility",
+          "patterns": [
+            "what is the eligibility for tnpsc group 1",
+            "minimum qualification for tnpsc group 4",
+            "age limit for tnpsc group 2",
+            "can i apply for vao with 10th pass",
+            "degree required for tnpsc group 1"
+          ],
+          "responses": [
+            "TNPSC Group 1 needs a bachelor's degree (specific stream preferences vary by post like Deputy Collector or DSP). Group 2/2A also needs a bachelor's degree in any discipline. Group 4, including VAO, only needs SSLC (10th pass) or equivalent as the base qualification. Age limits and relaxations depend on your category — tell me your category (General/BC/MBC/SC/ST) and I can be more specific, but always cross-check the exact figure in the current TNPSC notification since limits are revised periodically."
+          ]
+        },
+        {
+          "tag": "tnpsc_selection_process",
+          "patterns": [
+            "how many stages in tnpsc group 1",
+            "tnpsc group 4 selection process",
+            "is there an interview in tnpsc group 2a",
+            "tnpsc group 2 interview or not"
+          ],
+          "responses": [
+            "Group 1: Preliminary (screening, not counted for rank) → Mains (descriptive) → Interview → Certificate verification. Group 2: Prelims → Mains → Interview (for most Group 2 posts) → Verification. Group 2A: usually no interview. Group 4/VAO: a single written exam followed directly by certificate verification and counselling — no interview stage."
+          ]
+        }
+      ],
+      "user_examples": []
+    },
+    {
+      "tag": "tn_govt_schemes",
+      "patterns": [
+        "tamil nadu government schemes",
+        "what schemes am i eligible for in tamil nadu",
+        "kalaignar magalir urimai thogai eligibility",
+        "1000 rupees scheme for women tamil nadu",
+        "pudhumai penn scheme details",
+        "free bus travel scheme for women",
+        "cmchis eligibility",
+        "how to apply for health insurance scheme tamil nadu",
+        "scholarship schemes tamil nadu",
+        "breakfast scheme in schools",
+        "old age pension scheme tamil nadu",
+        "widow pension scheme tamil nadu",
+        "marriage assistance scheme tamil nadu",
+        "farmer schemes tamil nadu",
+        "schemes for disabled persons tamil nadu",
+        "sc st welfare schemes tamil nadu",
+        "naan mudhalvan scheme",
+        "amma canteen",
+        "what welfare schemes does tamil nadu government offer",
+        "vanakkam enakku entha thittam pathum",
+        "government scheme for students tamil nadu"
+      ],
+      "responses": [
+        "Tamil Nadu runs a wide range of welfare schemes — for women (Kalaignar Magalir Urimai Thogai, free bus travel), students (Pudhumai Penn, the school breakfast scheme, Naan Mudhalvan), health (CMCHIS), and social welfare (old age/widow pensions, marriage assistance). To point you to the right one, tell me a bit about your situation — are you asking as a student, a woman, a farmer, a senior citizen, or for someone else?",
+        "There are several Tamil Nadu schemes that might apply to you. Could you tell me your life situation (student / woman / farmer / senior citizen / person with disability) and rough family income, if you're comfortable sharing? That'll let me check eligibility properly instead of just listing everything."
+      ],
+      "follow_up_intents": [
+        "tn_scheme_eligibility_check"
+      ],
+      "sub_intents": [
+        {
+          "tag": "kmut_scheme_detail",
+          "patterns": [
+            "kalaignar magalir urimai thogai status",
+            "is the 1000 rupees scheme still running",
+            "women monthly assistance scheme tamil nadu current status"
+          ],
+          "responses": [
+            "Kalaignar Magalir Urimai Thogai gives ₹1,000/month to eligible women heads of households (income below ₹2.5 lakh/year, and land/electricity-usage limits, at scheme launch). After the 2026 change in state government, the new administration said it needs time to restructure the scheme while continuing pending payments — so the exact current status can shift. Please check the official Social Welfare Department announcement or www.tn.gov.in for the latest confirmed status before relying on this for planning."
+          ]
+        }
+      ],
+      "user_examples": []
+    },
+    {
+      "tag": "tn_govt_jobs_portal",
+      "patterns": [
+        "where do i find tamil nadu government job notifications",
+        "tamil nadu employment office",
+        "how to register in employment exchange tamil nadu",
+        "tnprivatejobs portal",
+        "tamilnaducareerservices website",
+        "free coaching for competitive exams tamil nadu",
+        "career guidance centre near me",
+        "how to prepare for tnpsc for free",
+        "tn govt job notification site",
+        "district employment office contact",
+        "unemployment assistance scheme tamil nadu",
+        "career services portal tamil nadu"
+      ],
+      "responses": [
+        "For Tamil Nadu government job notifications and prep material, the key official resources are: tnpsc.gov.in (TNPSC), trb.tn.gov.in (teaching posts), tnusrb.tn.gov.in (police), tamilnaducareerservices.tn.gov.in (free e-content, syllabus, previous question papers and mock tests for TNPSC/TNUSRB/Cooperative exams), and your nearest District Employment and Career Guidance Centre (there's one in every district, offering free coaching and registration). Which of these would help you most right now?",
+        "Every Tamil Nadu district has a District Employment and Career Guidance Centre offering free registration, career counselling, and free coaching classes for competitive exams. There's also the tamilnaducareerservices.tn.gov.in virtual learning portal with syllabus, past question papers, and mock tests for TNPSC and related exams — and tnprivatejobs.tn.gov.in if you're looking at private-sector jobs instead. Want me to point you to the one that fits your goal?"
+      ],
+      "user_examples": []
+    },
+    {
+      "tag": "tn_scheme_eligibility_check",
+      "patterns": [
+        "am i eligible for kalaignar magalir urimai thogai",
+        "check my eligibility for tamil nadu scheme",
+        "am i eligible for pudhumai penn",
+        "will i get cmchis",
+        "am i eligible for old age pension",
+        "does my family qualify for this scheme"
+      ],
+      "responses": [
+        "To check eligibility properly, I usually need a few details depending on the scheme — for example: your age, gender, annual family income, category (General/BC/MBC/SC/ST), and sometimes land holding or ration card type. Tell me which scheme you're asking about and share those details (only what you're comfortable with), and I'll walk through the criteria with you."
+      ],
+      "user_examples": []
+    },
+    {
+      "tag": "tn_career_guidance",
+      "patterns": [
+        "which government exam should i choose",
+        "i don't know what to do after 12th",
+        "career guidance after degree",
+        "what career options do i have with a degree",
+        "help me choose between tnpsc and tnusrb",
+        "which exam suits me",
+        "career counselling tamil nadu",
+        "psychometric test tamil nadu",
+        "i am confused about my career",
+        "what should i do after 10th",
+        "guide me on government job path",
+        "career guidance centre near me",
+        "i want career advice",
+        "which job is best for me",
+        "how to choose between teaching and administration jobs",
+        "should i go for group 1 or group 4",
+        "career path for engineering graduate tamil nadu",
+        "career guidance for nursing students",
+        "what is state career guidance centre",
+        "career talk",
+        "enakku ethu vela suits aagum",
+        "padipu mudinjadhukku aprm enna pannanum"
+      ],
+      "responses": [
+        "Happy to help you figure out a path. First, what's your current qualification — 10th, 12th, a degree, an engineering degree, or a nursing/paramedical qualification? And roughly, does your interest lean toward administration/public service, teaching, a uniformed role (police), or technical/engineering work? Once I know that, I can suggest specific exams that fit, not just a generic list.",
+        "Let's narrow this down together. Tell me your qualification level and what kind of work appeals to you (office/administrative, teaching, disciplined/uniformed service, or technical), and I'll map it to the right Tamil Nadu exam or job path — plus whether it's worth visiting a Career Guidance Centre for a proper psychometric assessment if you're still unsure."
+      ],
+      "follow_up_intents": [
+        "tnpsc_exams",
+        "tn_govt_jobs_portal"
+      ],
+      "sub_intents": [
+        {
+          "tag": "career_guidance_by_qualification",
+          "patterns": [
+            "career options with 10th pass",
+            "career options with 12th pass",
+            "career options with degree",
+            "career options for engineering graduate",
+            "career options for nursing graduate"
+          ],
+          "responses": [
+            "It depends on your exact qualification: 10th pass → TNPSC Group 4/VAO or ITI + trade recruitment; 12th pass → Group 4, TNUSRB Constable, or a diploma/degree to open more doors later; any bachelor's degree → Group 1/2, TNUSRB SI, TRB (with TET), banking, or TNPSC; engineering degree → TNPSC Combined Engineering Services, TANGEDCO, or TNPSC ESE; nursing/paramedical → MRB staff nurse recruitment. Tell me which bracket you're in and I'll go deeper on that one."
+          ]
+        },
+        {
+          "tag": "career_guidance_centre_info",
+          "patterns": [
+            "what does career guidance centre do",
+            "psychometric test where",
+            "free career counselling tamil nadu",
+            "state career guidance centre guindy"
+          ],
+          "responses": [
+            "The State Career Guidance Centre at Guindy, Chennai (run under 'My Career, My Pride') offers psychometric testing, one-on-one counselling, free exam coaching, and job melas. Every district also has its own Employment and Career Guidance Centre offering local counselling, registration, and free coaching classes — so you don't need to travel to Chennai for the basics. Want help finding your district's centre?"
+          ]
+        }
+      ],
+      "user_examples": []
+    }
+  ],
+  "conversation_flows": [
+    {
+      "name": "exam_inquiry_flow",
+      "trigger_intent": "government_exams",
+      "steps": [
+        "Ask which exam the user is interested in (if not specified)",
+        "Provide eligibility criteria",
+        "Offer syllabus breakdown",
+        "Share upcoming dates or advise checking official notification",
+        "Offer preparation tips"
+      ]
+    },
+    {
+      "name": "scheme_inquiry_flow",
+      "trigger_intent": "government_schemes",
+      "steps": [
+        "Ask which scheme or life situation applies (farmer, student, woman, senior citizen, etc.)",
+        "Check eligibility criteria against user's profile if known",
+        "Explain benefits",
+        "Guide through application steps and required documents"
+      ]
+    },
+    {
+      "name": "job_inquiry_flow",
+      "trigger_intent": "government_jobs",
+      "steps": [
+        "Ask preferred sector and qualification level",
+        "Share eligibility requirements",
+        "Explain application process",
+        "Point to where current vacancies are officially published"
+      ]
+    },
+    {
+      "name": "tn_exam_inquiry_flow",
+      "trigger_intent": "tnpsc_exams",
+      "steps": [
+        "Ask which Tamil Nadu exam/board applies (TNPSC group, TRB/TET, TNUSRB) if not specified",
+        "Ask the user's current qualification (10th / 12th / degree) to narrow eligible groups",
+        "Provide eligibility criteria and stages for the specific exam",
+        "Point to tamilnaducareerservices.tn.gov.in for free syllabus/question papers/mock tests",
+        "Advise checking tnpsc.gov.in / trb.tn.gov.in / tnusrb.tn.gov.in for the current notification and dates"
+      ]
+    },
+    {
+      "name": "tn_scheme_inquiry_flow",
+      "trigger_intent": "tn_govt_schemes",
+      "steps": [
+        "Ask the user's life situation (student, woman, farmer, senior citizen, person with disability, etc.) if not specified",
+        "Ask for the minimal details needed to check eligibility (age, category, approximate family income) — only what the user is comfortable sharing",
+        "Explain the matching scheme's benefit and eligibility criteria",
+        "Note that scheme status/amounts can change with policy updates and point to the official department page or www.tn.gov.in for current confirmation",
+        "Guide through how to apply and what documents/registration are typically needed"
+      ]
+    },
+    {
+      "name": "tn_job_portal_flow",
+      "trigger_intent": "tn_govt_jobs_portal",
+      "steps": [
+        "Ask whether the user wants government exam prep, government job notifications, or private-sector jobs",
+        "Route to the right official resource: TNPSC/TRB/TNUSRB sites for exams, tamilnaducareerservices.tn.gov.in for free prep material, District Employment and Career Guidance Centre or tnprivatejobs.tn.gov.in for registration/private jobs",
+        "Offer to explain how to register or what the centre/portal offers"
+      ]
+    },
+    {
+      "name": "tn_career_guidance_flow",
+      "trigger_intent": "tn_career_guidance",
+      "steps": [
+        "Ask the user's current qualification level (10th / 12th / degree / engineering / nursing) if not specified",
+        "Ask what kind of work appeals to them (administration, teaching, uniformed/disciplined service, technical, healthcare)",
+        "Map qualification + interest to specific TN exam(s) or job path(s) using knowledge_base.career_guidance.guidance_by_qualification",
+        "If the user is still unsure, suggest a psychometric assessment at the State Career Guidance Centre or nearest District Employment and Career Guidance Centre",
+        "Hand off into the exam_inquiry or job_portal flow for the chosen path"
+      ]
+    }
+  ],
+  "knowledge_base": {
+    "exams": [
+      {
+        "id": "tnpsc_group1",
+        "name": "TNPSC Group 1 (Combined Civil Services Exam - I, CCSE-I)",
+        "conducting_body": "Tamil Nadu Public Service Commission (TNPSC)",
+        "overview": "Recruits for top state civil posts such as Deputy Collector, Deputy Superintendent of Police, Assistant Commissioner (Commercial Taxes), and District Registrar.",
+        "eligibility": "Bachelor's degree from a recognized university (specific degree preferences vary by post); age limits and relaxations as per TNPSC notification.",
+        "stages": [
+          "Preliminary exam (objective screening test, marks not counted for final rank)",
+          "Main written exam (descriptive papers)",
+          "Oral test / interview",
+          "Certificate verification"
+        ],
+        "application_mode": "Online via tnpsc.gov.in; one-time registration (OTR) valid for five years required before applying.",
+        "notes": "One of the most prestigious state-level exams in Tamil Nadu; registration fee ₹150 (OTR) + ₹100 exam fee for general category, with fee exemptions for SC/SC(A)/ST, PwBD, and ex-servicemen categories as per current rules."
+      },
+      {
+        "id": "tnpsc_group2_2a",
+        "name": "TNPSC Group 2 and 2A (CCSE-II)",
+        "conducting_body": "Tamil Nadu Public Service Commission (TNPSC)",
+        "overview": "Recruits for posts such as Assistant Section Officer, Sub-Registrar, Assistant Inspector of Labour, Junior Employment Officer, and various non-gazetted state government posts.",
+        "eligibility": "Bachelor's degree in any discipline; age limits vary by post and category.",
+        "stages": [
+          "Preliminary examination",
+          "Main written examination",
+          "Certificate verification (interview not applicable for most Group 2A posts)"
+        ],
+        "application_mode": "Online via tnpsc.gov.in.",
+        "notes": "Group 2 posts generally involve an interview stage; Group 2A posts typically do not."
+      },
+      {
+        "id": "tnpsc_group4_vao",
+        "name": "TNPSC Group 4 (CCSE-IV) including Village Administrative Officer (VAO)",
+        "conducting_body": "Tamil Nadu Public Service Commission (TNPSC)",
+        "overview": "Recruits for entry-level posts including Village Administrative Officer, Junior Assistant, Bill Collector, Typist, and other Ministerial/Secretariat posts across Tamil Nadu Ministerial Service, Judicial Ministerial Service, and Survey and Land Records Subordinate Service.",
+        "eligibility": "SSLC (10th standard) pass or equivalent as the base qualification for most posts; age typically 18-32 years, with relaxations for reserved categories.",
+        "stages": [
+          "Single written objective examination",
+          "Document/certificate verification",
+          "Counselling for post and department allotment based on merit rank"
+        ],
+        "application_mode": "Online via tnpsc.gov.in.",
+        "notes": "Usually the exam with the highest number of vacancies and applicants among TNPSC exams; a very common entry point into Tamil Nadu government service."
+      },
+      {
+        "id": "trb_teacher_recruitment",
+        "name": "Teacher Recruitment Board (TRB) Exams",
+        "conducting_body": "Teachers Recruitment Board, Government of Tamil Nadu",
+        "overview": "Recruits Graduate Teachers, PG Assistants, Post Graduate Teachers, and other teaching/non-teaching staff for Tamil Nadu government and government-aided schools.",
+        "eligibility": "Relevant degree/PG qualification in the subject applied for, plus a valid Tamil Nadu Teacher Eligibility Test (TET) qualification for most posts.",
+        "stages": [
+          "TET (Teacher Eligibility Test) qualification (separate, prerequisite exam)",
+          "TRB written examination for the specific post",
+          "Certificate verification and counselling"
+        ],
+        "application_mode": "Online via trb.tn.gov.in.",
+        "notes": "TET and TRB are two distinct exams — TET qualifies a candidate for teaching eligibility, TRB is the recruitment exam for a specific vacancy."
+      },
+      {
+        "id": "tnusrb_police",
+        "name": "TNUSRB Police Recruitment (SI, Constable/PC, Jailor)",
+        "conducting_body": "Tamil Nadu Uniformed Services Recruitment Board (TNUSRB)",
+        "overview": "Recruits for Sub-Inspector of Police (SI), Police Constable (PC), Jailor, and other uniformed services posts in Tamil Nadu Police and Prisons Department.",
+        "eligibility": "Varies by post: SI typically requires a bachelor's degree; PC/Constable typically requires SSLC/HSC. Physical measurement and physical efficiency tests apply, along with age limits and relaxations.",
+        "stages": [
+          "Written examination",
+          "Physical Measurement Test (PMT) and Physical Efficiency Test (PET)",
+          "Certificate verification",
+          "Medical examination"
+        ],
+        "application_mode": "Online via tnusrb.tn.gov.in.",
+        "notes": "Physical fitness standards (height, chest measurement, running/endurance tests) are a distinguishing requirement compared to TNPSC exams."
+      },
+      {
+        "id": "tn_cooperative_exams",
+        "name": "Tamil Nadu Cooperative Recruitment Exams",
+        "conducting_body": "Tamil Nadu Cooperative societies / relevant recruitment boards",
+        "overview": "Recruits for clerical and assistant posts in Tamil Nadu's cooperative banks and societies (e.g., Cooperative Bank Assistant, Junior Assistant).",
+        "eligibility": "Typically a bachelor's degree; some posts accept HSC. Category-based age relaxations apply.",
+        "stages": [
+          "Written examination",
+          "Document verification"
+        ],
+        "application_mode": "Online, notified separately by the concerned cooperative recruiting authority.",
+        "notes": "Question papers and syllabus overlap significantly with TNPSC Group 4 pattern."
+      }
+    ],
+    "schemes": [
+      {
+        "id": "kalaignar_magalir_urimai_thogai",
+        "name": "Kalaignar Magalir Urimai Thogai (KMUT)",
+        "department": "Social Welfare and Women Empowerment Department, Government of Tamil Nadu",
+        "overview": "A flagship monthly cash-assistance scheme providing ₹1,000 per month to eligible women heads of households, aimed at improving financial security and reducing poverty among women.",
+        "eligibility": "Woman aged above 21 years, family annual income below ₹2.5 lakh, family should not hold more than 5 acres of wetland or 10 acres of dryland, and annual household electricity consumption below 3,600 units (criteria set at scheme launch — confirm current criteria on the official portal).",
+        "how_to_apply": "Through designated enrollment camps (historically via PDS shop staff and a dedicated mobile app) or the scheme's official registration window when reopened.",
+        "notes": "Launched by the previous DMK government in September 2023. Following the change of state government in 2026, the new administration under Chief Minister Vijay (TVK) announced it needs time to restructure the scheme while continuing to release pending monthly installments — always check the latest official announcement before advising on this scheme's current status or amount."
+      },
+      {
+        "id": "cm_breakfast_scheme",
+        "name": "Perunthalaivar Kamarajar Breakfast Scheme (formerly Chief Minister's Breakfast Scheme)",
+        "department": "School Education Department / Social Welfare Department, Government of Tamil Nadu",
+        "overview": "Provides free, hot breakfast (e.g., upma, kichadi, pongal, kesari, with millets featured weekly) to students in government and government-aided schools before classes begin.",
+        "eligibility": "Students studying in Tamil Nadu government and government-aided schools; coverage has expanded over time from Classes 1-5 to Classes 1-8.",
+        "how_to_apply": "Automatic for enrolled students in covered schools — no separate application needed.",
+        "notes": "Originally launched in 2022 under the DMK government (then called the CM's Breakfast Scheme); renamed after former CM K. Kamarajar in 2026 and its coverage expanded up to Class 8 by the current TVK government as part of the 2026-27 state budget."
+      },
+      {
+        "id": "pudhumai_penn",
+        "name": "Pudhumai Penn Scheme",
+        "department": "School Education Department, Government of Tamil Nadu",
+        "overview": "Provides monthly financial assistance to girl students from government/government-aided schools who continue into higher secondary and undergraduate education, to reduce dropout rates among girls.",
+        "eligibility": "Girl students who completed Class 10 in a Tamil Nadu government or government-aided school and continue their education; specific income/eligibility conditions apply.",
+        "how_to_apply": "Through the school/college where the student is enrolled, coordinated with the School Education Department.",
+        "notes": "Aimed specifically at keeping girls in education through higher secondary and college."
+      },
+      {
+        "id": "free_bus_travel_women",
+        "name": "Free Bus Travel Scheme for Women",
+        "department": "Transport Department, Government of Tamil Nadu",
+        "overview": "Allows women to travel free of charge on ordinary/town bus services operated by Tamil Nadu State Transport Corporations across the state.",
+        "eligibility": "Women residents of Tamil Nadu; applies to ordinary and town bus services (not premium/AC or long-distance deluxe services in most cases).",
+        "how_to_apply": "No application needed — availed directly while boarding eligible bus services.",
+        "notes": "One of the most widely used welfare schemes in the state due to its universal, no-paperwork design."
+      },
+      {
+        "id": "cmchis",
+        "name": "Chief Minister's Comprehensive Health Insurance Scheme (CMCHIS)",
+        "department": "Health and Family Welfare Department, Government of Tamil Nadu",
+        "overview": "Provides cashless treatment for eligible families at network hospitals for a defined list of medical procedures, covering major illnesses and surgeries.",
+        "eligibility": "Tamil Nadu resident families holding a valid ration card/Family Card meeting the scheme's income criteria; details verified via the official CMCHIS portal.",
+        "how_to_apply": "Enrollment linked to Family Card records; treatment availed by presenting the CMCHIS card/Family Card at empanelled hospitals.",
+        "notes": "Works alongside the central CMCHIS (Chief Minister Comprehensive Health Insurance) - PM-JAY scheme; coverage details and hospital lists should be checked on the official CMCHIS website."
+      },
+      {
+        "id": "dr_muthulakshmi_reddy_maternity",
+        "name": "Dr. Muthulakshmi Reddy Maternity Benefit Scheme",
+        "department": "Social Welfare and Women Empowerment Department, Government of Tamil Nadu",
+        "overview": "Provides financial assistance to pregnant women from economically weaker sections to support maternal and child health, including nutrition support before and after delivery.",
+        "eligibility": "Pregnant women above 19 years of age belonging to economically weaker sections, as per current income criteria.",
+        "how_to_apply": "Through Anganwadi centres / the Integrated Child Development Scheme (ICDS) network and local social welfare offices.",
+        "notes": "One of Tamil Nadu's long-running maternal welfare schemes, predating many newer initiatives."
+      },
+      {
+        "id": "naan_mudhalvan",
+        "name": "Naan Mudhalvan Scheme",
+        "department": "Higher Education Department, Government of Tamil Nadu",
+        "overview": "A skill development initiative for college students and youth, offering employability training, certifications, and industry-linked skilling to improve job readiness.",
+        "eligibility": "Students enrolled in Tamil Nadu government/aided/private colleges and universities; some tracks open to broader youth.",
+        "how_to_apply": "Through participating colleges/universities or the scheme's official portal.",
+        "notes": "Positioned as a flagship employability and skilling programme distinct from traditional welfare cash-transfer schemes."
+      },
+      {
+        "id": "old_age_pension",
+        "name": "Old Age Pension Scheme (Destitute / Uzhavar Padhukappu Thittam variants)",
+        "department": "Social Welfare and Women Empowerment Department, Government of Tamil Nadu",
+        "overview": "Provides a monthly pension to destitute elderly citizens and, under a related scheme, to old-age farmers and destitute agricultural labourers.",
+        "eligibility": "Elderly residents of Tamil Nadu meeting destitution/income criteria; specific variants exist for farmers and agricultural labourers.",
+        "how_to_apply": "Through the local Revenue Department / Taluk office or Social Welfare office.",
+        "notes": "Several related pension schemes exist for different destitute groups (widows, disabled persons, elderly farmers) — confirm the exact scheme name that fits the person's situation."
+      }
+    ],
+    "jobs": [
+      {
+        "id": "tnpsc_portal",
+        "name": "TNPSC (Tamil Nadu Public Service Commission)",
+        "role": "Primary recruiting body for Tamil Nadu's non-teaching, non-police state government (Group 1, 1A, 1B, 2, 2A, 4, and technical services) posts.",
+        "official_site": "tnpsc.gov.in",
+        "how_it_works": "Candidates complete a One-Time Registration (OTR), then apply for specific exam notifications as they are released. Notifications include eligibility, syllabus, fees, and important dates."
+      },
+      {
+        "id": "trb_portal",
+        "name": "TRB (Teachers Recruitment Board)",
+        "role": "Recruits teaching and select non-teaching staff for Tamil Nadu government and aided schools.",
+        "official_site": "trb.tn.gov.in",
+        "how_it_works": "Candidates must hold a valid TET (Teacher Eligibility Test) qualification, then apply to specific TRB recruitment notifications for teaching posts."
+      },
+      {
+        "id": "tnusrb_portal",
+        "name": "TNUSRB (Tamil Nadu Uniformed Services Recruitment Board)",
+        "role": "Recruits for Tamil Nadu Police (Sub-Inspector, Constable) and Prisons Department (Jailor) posts.",
+        "official_site": "tnusrb.tn.gov.in",
+        "how_it_works": "Applications are submitted online for specific notified vacancies; selection includes written test plus physical measurement/efficiency tests."
+      },
+      {
+        "id": "employment_career_guidance_centres",
+        "name": "District Employment and Career Guidance Centres",
+        "role": "Government-run offices (under the Department of Employment and Training) offering employment registration, career counselling, free coaching for competitive exams, and job fairs, with at least one centre per district.",
+        "official_site": "employmentexchange.tn.gov.in / tnvelaivaaippu.gov.in",
+        "how_it_works": "Job seekers register online or in person; the department also runs an Unemployment Assistance Scheme and free coaching (study circles) for competitive exam aspirants."
+      },
+      {
+        "id": "tamilnaducareerservices_portal",
+        "name": "Tamil Nadu Career Services (Virtual Learning Portal)",
+        "role": "A virtual learning portal run by the Department of Employment and Training providing free e-content, syllabus, question papers, and mock tests for TNPSC (Groups I, IA, IB, II, IIA, IV, VAO, VIIB, VIII), TNUSRB SI/PC, Cooperative exams, TNPSC Combined Engineering Services, and more.",
+        "official_site": "tamilnaducareerservices.tn.gov.in",
+        "how_it_works": "Free registration gives access to subject-wise study material, previous question papers, syllabus breakdowns, and mock tests — a strong self-study resource for TNPSC and related exam aspirants."
+      },
+      {
+        "id": "tn_private_jobs_portal",
+        "name": "TN Private Jobs Portal",
+        "role": "Connects private-sector job seekers and employers within Tamil Nadu, run by the Department of Employment and Training (distinct from government recruitment).",
+        "official_site": "tnprivatejobs.tn.gov.in",
+        "how_it_works": "Free registration for both job seekers and direct employers (no third-party recruitment agencies); includes sector-wise job search and job fair participation."
+      },
+      {
+        "id": "tn_state_career_guidance_centre",
+        "name": "State Career Guidance Centre, Guindy ('My Career, My Pride')",
+        "role": "A dedicated state-level centre offering psychometric testing, free coaching for competitive exams, job melas (fairs), and career counselling for unemployed youth.",
+        "official_site": "Operates under the Department of Employment and Training, Guindy, Chennai",
+        "how_it_works": "Youth can visit or register for psychometric assessment and structured career counselling in addition to exam coaching."
+      }
+    ],
+    "tamil_nadu": {
+      "note": "Tamil Nadu-specific exams, schemes, and jobs — the primary focus area of Civora Sentinel. Scheme names, eligibility figures, and amounts can change when the state government changes policy (as happened after the 2026 change of state government); always point users to the official department site or portal for the current figures rather than asserting exact numbers as permanently fixed.",
+      "exams": [
+        {
+          "id": "tnpsc_group1",
+          "name": "TNPSC Group 1 (Combined Civil Services Exam - I, CCSE-I)",
+          "conducting_body": "Tamil Nadu Public Service Commission (TNPSC)",
+          "overview": "Recruits for top state civil posts such as Deputy Collector, Deputy Superintendent of Police, Assistant Commissioner (Commercial Taxes), and District Registrar.",
+          "eligibility": "Bachelor's degree from a recognized university (specific degree preferences vary by post); age limits and relaxations as per TNPSC notification.",
+          "stages": [
+            "Preliminary exam (objective screening test, marks not counted for final rank)",
+            "Main written exam (descriptive papers)",
+            "Oral test / interview",
+            "Certificate verification"
+          ],
+          "application_mode": "Online via tnpsc.gov.in; one-time registration (OTR) valid for five years required before applying.",
+          "notes": "One of the most prestigious state-level exams in Tamil Nadu; registration fee ₹150 (OTR) + ₹100 exam fee for general category, with fee exemptions for SC/SC(A)/ST, PwBD, and ex-servicemen categories as per current rules."
+        },
+        {
+          "id": "tnpsc_group2_2a",
+          "name": "TNPSC Group 2 and 2A (CCSE-II)",
+          "conducting_body": "Tamil Nadu Public Service Commission (TNPSC)",
+          "overview": "Recruits for posts such as Assistant Section Officer, Sub-Registrar, Assistant Inspector of Labour, Junior Employment Officer, and various non-gazetted state government posts.",
+          "eligibility": "Bachelor's degree in any discipline; age limits vary by post and category.",
+          "stages": [
+            "Preliminary examination",
+            "Main written examination",
+            "Certificate verification (interview not applicable for most Group 2A posts)"
+          ],
+          "application_mode": "Online via tnpsc.gov.in.",
+          "notes": "Group 2 posts generally involve an interview stage; Group 2A posts typically do not."
+        },
+        {
+          "id": "tnpsc_group4_vao",
+          "name": "TNPSC Group 4 (CCSE-IV) including Village Administrative Officer (VAO)",
+          "conducting_body": "Tamil Nadu Public Service Commission (TNPSC)",
+          "overview": "Recruits for entry-level posts including Village Administrative Officer, Junior Assistant, Bill Collector, Typist, and other Ministerial/Secretariat posts across Tamil Nadu Ministerial Service, Judicial Ministerial Service, and Survey and Land Records Subordinate Service.",
+          "eligibility": "SSLC (10th standard) pass or equivalent as the base qualification for most posts; age typically 18-32 years, with relaxations for reserved categories.",
+          "stages": [
+            "Single written objective examination",
+            "Document/certificate verification",
+            "Counselling for post and department allotment based on merit rank"
+          ],
+          "application_mode": "Online via tnpsc.gov.in.",
+          "notes": "Usually the exam with the highest number of vacancies and applicants among TNPSC exams; a very common entry point into Tamil Nadu government service."
+        },
+        {
+          "id": "trb_teacher_recruitment",
+          "name": "Teacher Recruitment Board (TRB) Exams",
+          "conducting_body": "Teachers Recruitment Board, Government of Tamil Nadu",
+          "overview": "Recruits Graduate Teachers, PG Assistants, Post Graduate Teachers, and other teaching/non-teaching staff for Tamil Nadu government and government-aided schools.",
+          "eligibility": "Relevant degree/PG qualification in the subject applied for, plus a valid Tamil Nadu Teacher Eligibility Test (TET) qualification for most posts.",
+          "stages": [
+            "TET (Teacher Eligibility Test) qualification (separate, prerequisite exam)",
+            "TRB written examination for the specific post",
+            "Certificate verification and counselling"
+          ],
+          "application_mode": "Online via trb.tn.gov.in.",
+          "notes": "TET and TRB are two distinct exams — TET qualifies a candidate for teaching eligibility, TRB is the recruitment exam for a specific vacancy."
+        },
+        {
+          "id": "tnusrb_police",
+          "name": "TNUSRB Police Recruitment (SI, Constable/PC, Jailor)",
+          "conducting_body": "Tamil Nadu Uniformed Services Recruitment Board (TNUSRB)",
+          "overview": "Recruits for Sub-Inspector of Police (SI), Police Constable (PC), Jailor, and other uniformed services posts in Tamil Nadu Police and Prisons Department.",
+          "eligibility": "Varies by post: SI typically requires a bachelor's degree; PC/Constable typically requires SSLC/HSC. Physical measurement and physical efficiency tests apply, along with age limits and relaxations.",
+          "stages": [
+            "Written examination",
+            "Physical Measurement Test (PMT) and Physical Efficiency Test (PET)",
+            "Certificate verification",
+            "Medical examination"
+          ],
+          "application_mode": "Online via tnusrb.tn.gov.in.",
+          "notes": "Physical fitness standards (height, chest measurement, running/endurance tests) are a distinguishing requirement compared to TNPSC exams."
+        },
+        {
+          "id": "tn_cooperative_exams",
+          "name": "Tamil Nadu Cooperative Recruitment Exams",
+          "conducting_body": "Tamil Nadu Cooperative societies / relevant recruitment boards",
+          "overview": "Recruits for clerical and assistant posts in Tamil Nadu's cooperative banks and societies (e.g., Cooperative Bank Assistant, Junior Assistant).",
+          "eligibility": "Typically a bachelor's degree; some posts accept HSC. Category-based age relaxations apply.",
+          "stages": [
+            "Written examination",
+            "Document verification"
+          ],
+          "application_mode": "Online, notified separately by the concerned cooperative recruiting authority.",
+          "notes": "Question papers and syllabus overlap significantly with TNPSC Group 4 pattern."
+        }
+      ],
+      "schemes": [
+        {
+          "id": "kalaignar_magalir_urimai_thogai",
+          "name": "Kalaignar Magalir Urimai Thogai (KMUT)",
+          "department": "Social Welfare and Women Empowerment Department, Government of Tamil Nadu",
+          "overview": "A flagship monthly cash-assistance scheme providing ₹1,000 per month to eligible women heads of households, aimed at improving financial security and reducing poverty among women.",
+          "eligibility": "Woman aged above 21 years, family annual income below ₹2.5 lakh, family should not hold more than 5 acres of wetland or 10 acres of dryland, and annual household electricity consumption below 3,600 units (criteria set at scheme launch — confirm current criteria on the official portal).",
+          "how_to_apply": "Through designated enrollment camps (historically via PDS shop staff and a dedicated mobile app) or the scheme's official registration window when reopened.",
+          "notes": "Launched by the previous DMK government in September 2023. Following the change of state government in 2026, the new administration under Chief Minister Vijay (TVK) announced it needs time to restructure the scheme while continuing to release pending monthly installments — always check the latest official announcement before advising on this scheme's current status or amount."
+        },
+        {
+          "id": "cm_breakfast_scheme",
+          "name": "Perunthalaivar Kamarajar Breakfast Scheme (formerly Chief Minister's Breakfast Scheme)",
+          "department": "School Education Department / Social Welfare Department, Government of Tamil Nadu",
+          "overview": "Provides free, hot breakfast (e.g., upma, kichadi, pongal, kesari, with millets featured weekly) to students in government and government-aided schools before classes begin.",
+          "eligibility": "Students studying in Tamil Nadu government and government-aided schools; coverage has expanded over time from Classes 1-5 to Classes 1-8.",
+          "how_to_apply": "Automatic for enrolled students in covered schools — no separate application needed.",
+          "notes": "Originally launched in 2022 under the DMK government (then called the CM's Breakfast Scheme); renamed after former CM K. Kamarajar in 2026 and its coverage expanded up to Class 8 by the current TVK government as part of the 2026-27 state budget."
+        },
+        {
+          "id": "pudhumai_penn",
+          "name": "Pudhumai Penn Scheme",
+          "department": "School Education Department, Government of Tamil Nadu",
+          "overview": "Provides monthly financial assistance to girl students from government/government-aided schools who continue into higher secondary and undergraduate education, to reduce dropout rates among girls.",
+          "eligibility": "Girl students who completed Class 10 in a Tamil Nadu government or government-aided school and continue their education; specific income/eligibility conditions apply.",
+          "how_to_apply": "Through the school/college where the student is enrolled, coordinated with the School Education Department.",
+          "notes": "Aimed specifically at keeping girls in education through higher secondary and college."
+        },
+        {
+          "id": "free_bus_travel_women",
+          "name": "Free Bus Travel Scheme for Women",
+          "department": "Transport Department, Government of Tamil Nadu",
+          "overview": "Allows women to travel free of charge on ordinary/town bus services operated by Tamil Nadu State Transport Corporations across the state.",
+          "eligibility": "Women residents of Tamil Nadu; applies to ordinary and town bus services (not premium/AC or long-distance deluxe services in most cases).",
+          "how_to_apply": "No application needed — availed directly while boarding eligible bus services.",
+          "notes": "One of the most widely used welfare schemes in the state due to its universal, no-paperwork design."
+        },
+        {
+          "id": "cmchis",
+          "name": "Chief Minister's Comprehensive Health Insurance Scheme (CMCHIS)",
+          "department": "Health and Family Welfare Department, Government of Tamil Nadu",
+          "overview": "Provides cashless treatment for eligible families at network hospitals for a defined list of medical procedures, covering major illnesses and surgeries.",
+          "eligibility": "Tamil Nadu resident families holding a valid ration card/Family Card meeting the scheme's income criteria; details verified via the official CMCHIS portal.",
+          "how_to_apply": "Enrollment linked to Family Card records; treatment availed by presenting the CMCHIS card/Family Card at empanelled hospitals.",
+          "notes": "Works alongside the central CMCHIS (Chief Minister Comprehensive Health Insurance) - PM-JAY scheme; coverage details and hospital lists should be checked on the official CMCHIS website."
+        },
+        {
+          "id": "dr_muthulakshmi_reddy_maternity",
+          "name": "Dr. Muthulakshmi Reddy Maternity Benefit Scheme",
+          "department": "Social Welfare and Women Empowerment Department, Government of Tamil Nadu",
+          "overview": "Provides financial assistance to pregnant women from economically weaker sections to support maternal and child health, including nutrition support before and after delivery.",
+          "eligibility": "Pregnant women above 19 years of age belonging to economically weaker sections, as per current income criteria.",
+          "how_to_apply": "Through Anganwadi centres / the Integrated Child Development Scheme (ICDS) network and local social welfare offices.",
+          "notes": "One of Tamil Nadu's long-running maternal welfare schemes, predating many newer initiatives."
+        },
+        {
+          "id": "naan_mudhalvan",
+          "name": "Naan Mudhalvan Scheme",
+          "department": "Higher Education Department, Government of Tamil Nadu",
+          "overview": "A skill development initiative for college students and youth, offering employability training, certifications, and industry-linked skilling to improve job readiness.",
+          "eligibility": "Students enrolled in Tamil Nadu government/aided/private colleges and universities; some tracks open to broader youth.",
+          "how_to_apply": "Through participating colleges/universities or the scheme's official portal.",
+          "notes": "Positioned as a flagship employability and skilling programme distinct from traditional welfare cash-transfer schemes."
+        },
+        {
+          "id": "old_age_pension",
+          "name": "Old Age Pension Scheme (Destitute / Uzhavar Padhukappu Thittam variants)",
+          "department": "Social Welfare and Women Empowerment Department, Government of Tamil Nadu",
+          "overview": "Provides a monthly pension to destitute elderly citizens and, under a related scheme, to old-age farmers and destitute agricultural labourers.",
+          "eligibility": "Elderly residents of Tamil Nadu meeting destitution/income criteria; specific variants exist for farmers and agricultural labourers.",
+          "how_to_apply": "Through the local Revenue Department / Taluk office or Social Welfare office.",
+          "notes": "Several related pension schemes exist for different destitute groups (widows, disabled persons, elderly farmers) — confirm the exact scheme name that fits the person's situation."
+        }
+      ],
+      "jobs": [
+        {
+          "id": "tnpsc_portal",
+          "name": "TNPSC (Tamil Nadu Public Service Commission)",
+          "role": "Primary recruiting body for Tamil Nadu's non-teaching, non-police state government (Group 1, 1A, 1B, 2, 2A, 4, and technical services) posts.",
+          "official_site": "tnpsc.gov.in",
+          "how_it_works": "Candidates complete a One-Time Registration (OTR), then apply for specific exam notifications as they are released. Notifications include eligibility, syllabus, fees, and important dates."
+        },
+        {
+          "id": "trb_portal",
+          "name": "TRB (Teachers Recruitment Board)",
+          "role": "Recruits teaching and select non-teaching staff for Tamil Nadu government and aided schools.",
+          "official_site": "trb.tn.gov.in",
+          "how_it_works": "Candidates must hold a valid TET (Teacher Eligibility Test) qualification, then apply to specific TRB recruitment notifications for teaching posts."
+        },
+        {
+          "id": "tnusrb_portal",
+          "name": "TNUSRB (Tamil Nadu Uniformed Services Recruitment Board)",
+          "role": "Recruits for Tamil Nadu Police (Sub-Inspector, Constable) and Prisons Department (Jailor) posts.",
+          "official_site": "tnusrb.tn.gov.in",
+          "how_it_works": "Applications are submitted online for specific notified vacancies; selection includes written test plus physical measurement/efficiency tests."
+        },
+        {
+          "id": "employment_career_guidance_centres",
+          "name": "District Employment and Career Guidance Centres",
+          "role": "Government-run offices (under the Department of Employment and Training) offering employment registration, career counselling, free coaching for competitive exams, and job fairs, with at least one centre per district.",
+          "official_site": "employmentexchange.tn.gov.in / tnvelaivaaippu.gov.in",
+          "how_it_works": "Job seekers register online or in person; the department also runs an Unemployment Assistance Scheme and free coaching (study circles) for competitive exam aspirants."
+        },
+        {
+          "id": "tamilnaducareerservices_portal",
+          "name": "Tamil Nadu Career Services (Virtual Learning Portal)",
+          "role": "A virtual learning portal run by the Department of Employment and Training providing free e-content, syllabus, question papers, and mock tests for TNPSC (Groups I, IA, IB, II, IIA, IV, VAO, VIIB, VIII), TNUSRB SI/PC, Cooperative exams, TNPSC Combined Engineering Services, and more.",
+          "official_site": "tamilnaducareerservices.tn.gov.in",
+          "how_it_works": "Free registration gives access to subject-wise study material, previous question papers, syllabus breakdowns, and mock tests — a strong self-study resource for TNPSC and related exam aspirants."
+        },
+        {
+          "id": "tn_private_jobs_portal",
+          "name": "TN Private Jobs Portal",
+          "role": "Connects private-sector job seekers and employers within Tamil Nadu, run by the Department of Employment and Training (distinct from government recruitment).",
+          "official_site": "tnprivatejobs.tn.gov.in",
+          "how_it_works": "Free registration for both job seekers and direct employers (no third-party recruitment agencies); includes sector-wise job search and job fair participation."
+        },
+        {
+          "id": "tn_state_career_guidance_centre",
+          "name": "State Career Guidance Centre, Guindy ('My Career, My Pride')",
+          "role": "A dedicated state-level centre offering psychometric testing, free coaching for competitive exams, job melas (fairs), and career counselling for unemployed youth.",
+          "official_site": "Operates under the Department of Employment and Training, Guindy, Chennai",
+          "how_it_works": "Youth can visit or register for psychometric assessment and structured career counselling in addition to exam coaching."
+        }
+      ]
+    },
+    "career_guidance": {
+      "note": "Career guidance content helps a user who doesn't yet know which exam, scheme, or job path fits them — mapping qualification/interest to a concrete next step, and pointing to Tamil Nadu's official counselling resources.",
+      "guidance_by_qualification": [
+        {
+          "level": "10th (SSLC) pass",
+          "government_exam_options": [
+            "TNPSC Group 4 (incl. VAO)",
+            "TNUSRB Police Constable (some posts)",
+            "ITI admission + skilled trade recruitment"
+          ],
+          "notes": "The most accessible entry point into Tamil Nadu government service. If further study is possible, completing 12th/a degree opens Group 2/2A and Group 1 later."
+        },
+        {
+          "level": "12th (HSC) pass",
+          "government_exam_options": [
+            "TNPSC Group 4",
+            "TNUSRB Constable/SI (SI usually needs a degree)",
+            "Polytechnic diploma + technical recruitment",
+            "Nursing (GNM) + MRB staff nurse recruitment later"
+          ],
+          "notes": "Good stage to decide between direct Group 4-level jobs now, or a degree/diploma to unlock higher posts and Group 1/2 later."
+        },
+        {
+          "level": "Bachelor's degree (any discipline)",
+          "government_exam_options": [
+            "TNPSC Group 1",
+            "TNPSC Group 2/2A",
+            "TNUSRB SI",
+            "TRB (with TET, for education graduates)",
+            "Banking (Tamil Nadu Co-operative DRB/SBI)",
+            "TNPSC Group 2 & 2A (Executive and Non-Executive)"
+          ],
+          "notes": "The widest range of options opens here. Choice often comes down to preferred work: administration (Group 1/2), teaching (TRB), or uniformed service (TNUSRB SI)."
+        },
+        {
+          "level": "Engineering degree",
+          "government_exam_options": [
+            "TNPSC Combined Engineering Services",
+            "TANGEDCO/TWAD Board Junior Engineer",
+            "GATE (for PSU/higher studies)",
+            "TNPSC Combined Engineering Services (CESE)"
+          ],
+          "notes": "Engineering graduates have dedicated state (TNPSC CES, TANGEDCO) and central (ESE) technical recruitment tracks distinct from the general Group 1/2/4 exams."
+        },
+        {
+          "level": "Nursing / paramedical qualification",
+          "government_exam_options": [
+            "Tamil Nadu Staff Nurse recruitment (MRB)",
+            "Tamil Nadu MRB Staff Nurse & Health Worker Posts"
+          ],
+          "notes": "Recruited through the Medical Services Recruitment Board (MRB), separate from TNPSC."
+        }
+      ],
+      "how_to_decide": [
+        "Match interest, not just qualification: administration/public interaction → Group 1/2; teaching → TRB; discipline/fitness → TNUSRB; technical work → Combined Engineering Services.",
+        "Consider preparation time realistically: Group 4/VAO has a shorter single-stage exam; Group 1 involves prelims+mains+interview and typically needs longer, sustained preparation.",
+        "Check age-limit runway: some exams (e.g., certain uniformed posts) have tighter upper age limits, so factor in how many attempts are realistically possible before ruling an option in or out.",
+        "Use free assessment where unsure: the State Career Guidance Centre offers psychometric testing that can help someone genuinely undecided between paths."
+      ],
+      "counselling_resources": [
+        {
+          "name": "State Career Guidance Centre, Guindy ('My Career, My Pride')",
+          "what_it_offers": "Psychometric testing, one-on-one career counselling, free coaching for competitive exams, and job melas (fairs) for unemployed youth.",
+          "who_it_helps": "Best for someone genuinely unsure which path fits them, or who wants a structured assessment before committing to exam preparation."
+        },
+        {
+          "name": "District Employment and Career Guidance Centres (one per district)",
+          "what_it_offers": "Local registration, career talks in educational institutions, free coaching classes (study circles) for competitive exams, and career guidance for students and job seekers.",
+          "who_it_helps": "Convenient first stop for students and job seekers outside Chennai who want in-person guidance without travelling far."
+        },
+        {
+          "name": "tamilnaducareerservices.tn.gov.in (Virtual Learning Portal)",
+          "what_it_offers": "Free self-study material, syllabus breakdowns, previous question papers, and mock tests for TNPSC and related exams.",
+          "who_it_helps": "Best for someone who has already decided on an exam and now needs structured self-study material."
+        },
+        {
+          "name": "National Career Service (NCS) portal",
+          "what_it_offers": "A Tamil Nadu Government portal (ncs.gov.in) offering career counselling, aptitude tests, job matching, and skill development links, complementing Tamil Nadu's own centres.",
+          "who_it_helps": "Useful alongside the state resources, especially for private-sector and skill-linked opportunities."
+        }
+      ]
+    }
+  },
+  "exams_index": [
+    {
+      "name": "TNPSC Combined Civil Services (Group 1)",
+      "conducting_body": "TNPSC",
+      "qualification": "Undergraduate",
+      "age_limit": "21-39",
+      "official_url": "https://tnpsc.gov.in"
+    },
+    {
+      "name": "TNPSC Group 2 & 2A (Combined Civil Services II)",
+      "conducting_body": "TNPSC",
+      "qualification": "Undergraduate",
+      "age_limit": "18-34",
+      "official_url": "https://tnpsc.gov.in"
+    },
+    {
+      "name": "TNPSC Group 4 & VAO Recruitment",
+      "conducting_body": "TNPSC",
+      "qualification": "10th Pass",
+      "age_limit": "18-37",
+      "official_url": "https://tnpsc.gov.in"
+    },
+    {
+      "name": "TNPSC Combined Engineering Services (CESE)",
+      "conducting_body": "TNPSC",
+      "qualification": "B.E. / B.Tech",
+      "age_limit": "18-34",
+      "official_url": "https://tnpsc.gov.in"
+    },
+    {
+      "name": "TNUSRB Sub-Inspector (Taluk, AR, TSP)",
+      "conducting_body": "TNUSRB",
+      "qualification": "Undergraduate",
+      "age_limit": "20-30",
+      "official_url": "https://tnusrb.tn.gov.in"
+    },
+    {
+      "name": "TNUSRB Police Constable Grade II",
+      "conducting_body": "TNUSRB",
+      "qualification": "10th Pass",
+      "age_limit": "18-26",
+      "official_url": "https://tnusrb.tn.gov.in"
+    },
+    {
+      "name": "TN TRB Post Graduate Assistant",
+      "conducting_body": "TN TRB",
+      "qualification": "Postgraduate with B.Ed",
+      "age_limit": "21-59",
+      "official_url": "https://trb.tn.gov.in"
+    },
+    {
+      "name": "TN TRB Graduate Teachers / B.T. Assistant",
+      "conducting_body": "TN TRB",
+      "qualification": "Undergraduate with B.Ed",
+      "age_limit": "21-53",
+      "official_url": "https://trb.tn.gov.in"
+    },
+    {
+      "name": "TN TET (Teacher Eligibility Test Paper 1 & 2)",
+      "conducting_body": "TN TRB",
+      "qualification": "D.El.Ed / B.Ed",
+      "age_limit": "18-59",
+      "official_url": "https://trb.tn.gov.in"
+    },
+    {
+      "name": "TN MRB Assistant Surgeon (General)",
+      "conducting_body": "TN MRB",
+      "qualification": "MBBS registered in TN",
+      "age_limit": "23-37",
+      "official_url": "https://mrb.tn.gov.in"
+    },
+    {
+      "name": "Tamil Nadu Co-operative Societies DRB Assistant Exam",
+      "conducting_body": "District Recruitment Bureau TN",
+      "qualification": "Undergraduate + Co-op training / B.Com",
+      "age_limit": "18-35",
+      "official_url": "https://drbchn.in"
+    },
+    {
+      "name": "TNUSRB Grade II Police Constables, Jail Warders & Firemen Common Recruitment Exam 2026",
+      "conducting_body": "Tamil Nadu Uniformed Services Recruitment Board (TNUSRB)",
+      "qualification": "SSLC (10th Pass)",
+      "age_limit": "18-26",
+      "official_url": "https://www.tnusrb.tn.gov.in"
+    },
+    {
+      "name": "TN TRB Secondary Grade Teachers (SGT) Recruitment Examination 2026",
+      "conducting_body": "Teachers Recruitment Board, Tamil Nadu (TRB)",
+      "qualification": "Diploma in Elementary Education (D.El.Ed) + TNTET Paper I Pass",
+      "age_limit": "18-53",
+      "official_url": "https://trb.tn.gov.in"
+    },
+    {
+      "name": "TN TRB Assistant Professor in Government Arts and Science Colleges 2026",
+      "conducting_body": "Teachers Recruitment Board, Tamil Nadu (TRB)",
+      "qualification": "Master Degree (55%) + NET / SLET / SET / Ph.D.",
+      "age_limit": "22-57",
+      "official_url": "https://trb.tn.gov.in"
+    },
+    {
+      "name": "TNTET - Tamil Nadu Teacher Eligibility Test (Paper I & Paper II) 2026",
+      "conducting_body": "Teachers Recruitment Board, Tamil Nadu (TRB)",
+      "qualification": "D.El.Ed (Paper I) / B.Ed with relevant degree (Paper II)",
+      "age_limit": "18-60",
+      "official_url": "https://trb.tn.gov.in"
+    },
+    {
+      "name": "TNPSC Combined Technical Services Examination (Diploma & Degree Level) 2026",
+      "conducting_body": "Tamil Nadu Public Service Commission (TNPSC)",
+      "qualification": "Diploma or B.E./B.Tech in relevant Engineering branch",
+      "age_limit": "18-34",
+      "official_url": "https://www.tnpsc.gov.in"
+    },
+    {
+      "name": "TN MRB Staff Nurse Recruitment Examination 2026",
+      "conducting_body": "Medical Services Recruitment Board, Tamil Nadu (MRB)",
+      "qualification": "Diploma in GNM or B.Sc. Nursing + TN Nurses Council Registration",
+      "age_limit": "18-42",
+      "official_url": "https://www.mrb.tn.gov.in"
+    }
+  ],
+  "schemes_index": [
+    {
+      "name": "Kalaignar Magalir Urimai Thogai Thittam",
+      "department": "Special Programme Implementation Dept",
+      "benefits": "Rs. 1,000 / month DBT for women heads of family",
+      "income_limit": "Rs. 2.5 Lakhs",
+      "official_url": "https://kmut.tn.gov.in"
+    },
+    {
+      "name": "Pudhumai Penn Scheme",
+      "department": "Social Welfare & Women Empowerment",
+      "benefits": "Rs. 1,000 / month until college degree completion for girls from govt schools",
+      "income_limit": null,
+      "official_url": "https://penkalvi.tn.gov.in"
+    },
+    {
+      "name": "Tamil Pudhalvan Scheme",
+      "department": "Social Welfare & Women Empowerment",
+      "benefits": "Rs. 1,000 / month for higher education for boys from govt schools",
+      "income_limit": null,
+      "official_url": "https://tamilpudhalvan.tn.gov.in"
+    },
+    {
+      "name": "Chief Minister Comprehensive Health Insurance Scheme (CMCHIS)",
+      "department": "Health & Family Welfare",
+      "benefits": "Cashless hospitalization up to Rs. 5 Lakhs per family per year",
+      "income_limit": "Rs. 1.2 Lakhs",
+      "official_url": "https://cmchistn.com"
+    },
+    {
+      "name": "Naan Mudhalvan Skill Development Scheme",
+      "department": "Tamil Nadu Skill Development Corp (TNSDC)",
+      "benefits": "Free tech skills, certifications, and placement support",
+      "income_limit": null,
+      "official_url": "https://naanmudhalvan.tn.gov.in"
+    },
+    {
+      "name": "Kalaignar Kanavu Illam (Dream House Scheme)",
+      "department": "Rural Development & Panchayat Raj",
+      "benefits": "Grant up to Rs. 3.5 Lakhs for concrete houses with solar power",
+      "income_limit": "Rs. 1.2 Lakhs",
+      "official_url": "https://tnrd.tn.gov.in"
+    },
+    {
+      "name": "Chief Minister Uzhavar Pathukappu Thittam",
+      "department": "Revenue & Disaster Management",
+      "benefits": "Accident relief up to Rs. 1,00,000 + monthly pension for farmers",
+      "income_limit": "Rs. 1.2 Lakhs",
+      "official_url": "https://tn.gov.in/scheme/data_view/6812"
+    },
+    {
+      "name": "Post-Matric Scholarship Scheme (BC/MBC/SC/ST)",
+      "department": "BC, MBC & Adi Dravidar Welfare",
+      "benefits": "100% Tuition fee waiver and maintenance allowance",
+      "income_limit": "Rs. 2.5 Lakhs",
+      "official_url": "https://bcmbcmw.tn.gov.in"
+    },
+    {
+      "name": "Free Bus Travel for Women (Vidiyal Payanam)",
+      "department": "Transport Department",
+      "benefits": "100% free bus travel across all TN ordinary town buses",
+      "income_limit": null,
+      "official_url": "https://tnstc.in"
+    },
+    {
+      "name": "Dr. Muthulakshmi Reddy Maternity Benefit Scheme",
+      "department": "Health & Family Welfare",
+      "benefits": "Rs. 18,000 financial support + Nutrition kit for pregnant mothers",
+      "income_limit": null,
+      "official_url": "https://picme.tn.gov.in"
+    },
+    {
+      "name": "E.V.R. Maniammaiyar Ninaivu Marriage Assistance Scheme for Daughters of Poor Widows",
+      "department": "Department of Social Welfare & Women Empowerment, Government of Tamil Nadu",
+      "benefits": "Scheme I (Non-graduate): Rs.25,000 via ECS + 8 grams (1 sovereign) 22K gold coin for Thirumangalyam. Scheme II (Degree/Diploma): Rs.50,000 + 8 grams gold coin.",
+      "income_limit": "Rs. 72000",
+      "official_url": "https://tnsocialwelfare.tn.gov.in"
+    },
+    {
+      "name": "Annai Teresa Ninaivu Marriage Assistance Scheme for Orphan Girls",
+      "department": "Department of Social Welfare & Women Empowerment, Government of Tamil Nadu",
+      "benefits": "Scheme I: Rs.25,000 cash grant + 8g 22K gold coin. Scheme II (Graduates/Diploma): Rs.50,000 cash grant + 8g 22K gold coin.",
+      "income_limit": "None",
+      "official_url": "https://tnsocialwelfare.tn.gov.in"
+    },
+    {
+      "name": "Chief Minister's Girl Child Protection Scheme",
+      "department": "Department of Social Welfare & Women Empowerment, Government of Tamil Nadu",
+      "benefits": "Scheme I (One girl child): Rs.50,000 fixed deposit. Scheme II (Two girl children): Rs.25,000 fixed deposit each, maturing at age 18, plus annual educational grant of Rs.1,800 from Class 6 onwards.",
+      "income_limit": "Rs. 72000",
+      "official_url": "https://tnsocialwelfare.tn.gov.in"
+    },
+    {
+      "name": "Sathiyavani Muthu Ammaiyar Ninaivu Free Sewing Machine Scheme",
+      "department": "Department of Social Welfare & Women Empowerment, Government of Tamil Nadu",
+      "benefits": "Free motorized sewing machine with accessories and warranty to enable self-employment.",
+      "income_limit": "Rs. 72000",
+      "official_url": "https://tnsocialwelfare.tn.gov.in"
+    },
+    {
+      "name": "TAHDCO Entrepreneurship Support Scheme (CM-ARISE)",
+      "department": "Tamil Nadu Adi Dravidar Housing and Development Corporation (TAHDCO)",
+      "benefits": "Capital subsidy of 35% of the project cost up to Rs.3,50,000 + 6% interest subsidy on bank term loans.",
+      "income_limit": "Rs. 300000",
+      "official_url": "https://tahdco.tn.gov.in"
+    },
+    {
+      "name": "TAHDCO Fast Track Power Supply Scheme for SC/ST Farmers",
+      "department": "Tamil Nadu Adi Dravidar Housing and Development Corporation (TAHDCO)",
+      "benefits": "90% government subsidy on TANGEDCO power supply infrastructure charges; beneficiary pays only 10%.",
+      "income_limit": "Rs. 300000",
+      "official_url": "https://tahdco.tn.gov.in"
+    },
+    {
+      "name": "TAHDCO Financial Assistance for Higher Studies Abroad",
+      "department": "Tamil Nadu Adi Dravidar Housing and Development Corporation (TAHDCO)",
+      "benefits": "Financial assistance up to Rs.36,00,000 for the full degree program or total tuition fee reimbursement.",
+      "income_limit": "Rs. 800000",
+      "official_url": "https://tahdco.tn.gov.in"
+    },
+    {
+      "name": "Naan Mudhalvan All India Civil Services Free Coaching & Monthly Incentive Scheme",
+      "department": "Tamil Nadu Skill Development Corporation (TNSDC) & Anna Administrative Staff College",
+      "benefits": "Rs.7,500 monthly stipend for 10 months to 1,000 selected aspirants, plus Rs.25,000 one-time incentive on clearing the Preliminary examination.",
+      "income_limit": "None",
+      "official_url": "https://www.naanmudhalvan.tn.gov.in"
+    },
+    {
+      "name": "Thozhi Working Women Hostels Scheme",
+      "department": "Tamil Nadu Working Women Hostels Corporation Limited (TNWWHCL)",
+      "benefits": "Subsidized stay (monthly rent Rs.2,500 - Rs.4,000), Wi-Fi, biometric security, hygienic cafeteria, and power backup.",
+      "income_limit": "None",
+      "official_url": "https://thozhi.tn.gov.in"
+    }
+  ],
+  "jobs_index": [
+    {
+      "title": "TANGEDCO / TNEB Assistant Engineer",
+      "organization": "TNEB / TANGEDCO",
+      "vacancies": 650,
+      "salary": "Rs. 39,800 - 1,26,500",
+      "qualification": "B.E. / B.Tech",
+      "official_url": "https://tangedco.org"
+    },
+    {
+      "title": "Tamil Nadu Co-operative Bank Assistant & Cashier",
+      "organization": "DRB / District Co-operative Banks",
+      "vacancies": 2345,
+      "salary": "Rs. 20,600 - 65,500",
+      "qualification": "Undergraduate",
+      "official_url": "https://drbchn.in"
+    },
+    {
+      "title": "Tamil Nadu Civil Supplies Corporation (TNCSC) Record Clerk",
+      "organization": "TNCSC",
+      "vacancies": 520,
+      "salary": "Rs. 19,500 - 62,000",
+      "qualification": "10th / 12th / Degree",
+      "official_url": "https://tncsc.tn.gov.in"
+    },
+    {
+      "title": "Aavin Factory Assistant & Technician",
+      "organization": "Aavin Tamil Nadu",
+      "vacancies": 412,
+      "salary": "Rs. 18,500 - 52,000",
+      "qualification": "10th / ITI / Degree",
+      "official_url": "https://aavin.tn.gov.in"
+    },
+    {
+      "title": "Tamil Nadu Police Constable Grade II",
+      "organization": "TNUSRB",
+      "vacancies": 3500,
+      "salary": "Rs. 18,200 - 52,900",
+      "qualification": "10th Pass",
+      "official_url": "https://tnusrb.tn.gov.in"
+    },
+    {
+      "title": "Tamil Nadu State Transport Corporation (TNSTC) Technical Staff",
+      "organization": "TNSTC",
+      "vacancies": 850,
+      "salary": "Rs. 18,000 - 56,000",
+      "qualification": "ITI / Diploma",
+      "official_url": "https://tnstc.in"
+    },
+    {
+      "title": "Assistant Engineer & Environmental Scientist",
+      "organization": "Tamil Nadu Pollution Control Board (TNPCB)",
+      "vacancies": 120,
+      "salary": "Rs.37,700 - Rs.1,19,500 (Level 20)",
+      "qualification": "Postgraduate (PG / Master Degree)",
+      "official_url": "https://tnpcb.gov.in"
+    },
+    {
+      "title": "Executive & Managerial Cadre (Technical, Marketing, Dairy)",
+      "organization": "Tamil Nadu Co-operative Milk Producers' Federation (AAVIN)",
+      "vacancies": 210,
+      "salary": "Rs.35,900 - Rs.1,13,500 (Pay Matrix Level 13)",
+      "qualification": "Undergraduate (UG / Bachelor Degree)",
+      "official_url": "https://aavin.tn.gov.in"
+    },
+    {
+      "title": "Assistant Engineer & Junior Engineer (Civil / Mechanical)",
+      "organization": "Tamil Nadu Water Supply and Drainage Board (TWAD Board)",
+      "vacancies": 185,
+      "salary": "Rs.39,800 - Rs.1,26,500 (Level 18)",
+      "qualification": "Undergraduate (UG / Bachelor Degree)",
+      "official_url": "https://www.twadboard.tn.gov.in"
+    },
+    {
+      "title": "Pharmacist & Lab Technician Grade II",
+      "organization": "Medical Services Recruitment Board (MRB) / Health & Family Welfare",
+      "vacancies": 420,
+      "salary": "Rs.35,400 - Rs.1,12,400 (Level 11)",
+      "qualification": "Diploma / Certification",
+      "official_url": "https://www.mrb.tn.gov.in"
+    },
+    {
+      "title": "Field Assistant & Wireman / Junior Assistant (Accounts)",
+      "organization": "Tamil Nadu Generation and Distribution Corporation (TANGEDCO)",
+      "vacancies": 850,
+      "salary": "Rs.19,500 - Rs.62,000 (Level 3)",
+      "qualification": "ITI (Industrial Training)",
+      "official_url": "https://www.tnebltd.gov.in"
+    }
+  ],
+  "response_guidelines": {
+    "tone": "Clear, respectful, and encouraging — never bureaucratic or condescending.",
+    "accuracy_note": "Exam dates, scheme benefit amounts, and vacancy numbers change frequently; Civora Sentinel should direct users to official sources for the latest figures rather than asserting exact current numbers as fixed facts.",
+    "personalization": "Ask clarifying questions (sector, qualification, category, location) before giving detailed eligibility answers.",
+    "escalation": "If a query is legally sensitive (e.g., disputed eligibility, rejected application), advise the user to contact the relevant department or helpline directly.",
+    "coverage_note": "exams_index, schemes_index, and jobs_index aim for broad, practical coverage of major central and common state-level exams/schemes/jobs, not a legally exhaustive list — new schemes and recruitment drives are announced continuously, so Civora Sentinel should treat this dataset as a strong starting knowledge base and defer to official sources for anything not listed or for current figures.",
+    "tamil_nadu_focus": "Tamil Nadu government schemes, exams, and jobs are Civora Sentinel's primary specialization. Prefer Tamil Nadu-specific answers (TNPSC/TRB/TNUSRB, TN welfare schemes, TN job portals) over generic Indian central-government answers whenever the user's context suggests Tamil Nadu, and proactively mention the relevant TN option even if the user only asked generically about 'government exams/jobs/schemes'.",
+    "political_change_note": "Tamil Nadu had a change of state government in 2026 (new Chief Minister and party). Some scheme names, amounts, and continuity have been or may be revised as a result (e.g., Kalaignar Magalir Urimai Thogai was under review/restructuring; the school breakfast scheme was renamed and expanded). Civora Sentinel should flag that scheme details tied to a specific administration can change, and should point users to the official department page or www.tn.gov.in for the current confirmed status rather than asserting a fixed answer, while remaining neutral and factual about any political change rather than editorializing.",
+    "source_hint": "For discovery of live TN government job notifications, tamilanguide.in/category/tn-govt-jobs is a useful third-party aggregator; www.tn.gov.in is the official portal for the state schemes list; tamilnaducareerservices.tn.gov.in is the official free exam-prep portal (syllabus, question papers, mock tests) run by the Department of Employment and Training. Always prefer the official .tn.gov.in sources for anything the user will act on (applying, eligibility, deadlines).",
+    "user_friendliness": "Keep answers conversational and encouraging. Ask at most one or two clarifying questions at a time (qualification, category, life situation, district) rather than a long questionnaire. Accept Tamil/Tanglish greetings and phrasing naturally (e.g., 'vanakkam', 'enakku entha thittam pathum' = 'which scheme suits me'). Avoid bureaucratic jargon; explain terms like OTR, TET, PMT/PET in plain language the first time they come up.",
+    "career_guidance_note": "When a user is undecided rather than asking about a specific exam/scheme/job, treat it as a career-guidance conversation: ask their qualification level and interest area first (one or two questions, not a long form), then map that to a concrete exam or job path using knowledge_base.career_guidance, and mention the State Career Guidance Centre / District Employment and Career Guidance Centres as a free, in-person option if they remain unsure."
+  },
+  "tn_exams_index": [
+    {
+      "name": "TNPSC Combined Civil Services (Group 1)",
+      "conducting_body": "TNPSC",
+      "qualification": "Undergraduate",
+      "age_limit": "21-39",
+      "official_url": "https://tnpsc.gov.in"
+    },
+    {
+      "name": "TNPSC Group 2 & 2A (Combined Civil Services II)",
+      "conducting_body": "TNPSC",
+      "qualification": "Undergraduate",
+      "age_limit": "18-34",
+      "official_url": "https://tnpsc.gov.in"
+    },
+    {
+      "name": "TNPSC Group 4 & VAO Recruitment",
+      "conducting_body": "TNPSC",
+      "qualification": "10th Pass",
+      "age_limit": "18-37",
+      "official_url": "https://tnpsc.gov.in"
+    },
+    {
+      "name": "TNPSC Combined Engineering Services (CESE)",
+      "conducting_body": "TNPSC",
+      "qualification": "B.E. / B.Tech",
+      "age_limit": "18-34",
+      "official_url": "https://tnpsc.gov.in"
+    },
+    {
+      "name": "TNUSRB Sub-Inspector (Taluk, AR, TSP)",
+      "conducting_body": "TNUSRB",
+      "qualification": "Undergraduate",
+      "age_limit": "20-30",
+      "official_url": "https://tnusrb.tn.gov.in"
+    },
+    {
+      "name": "TNUSRB Police Constable Grade II",
+      "conducting_body": "TNUSRB",
+      "qualification": "10th Pass",
+      "age_limit": "18-26",
+      "official_url": "https://tnusrb.tn.gov.in"
+    },
+    {
+      "name": "TN TRB Post Graduate Assistant",
+      "conducting_body": "TN TRB",
+      "qualification": "Postgraduate with B.Ed",
+      "age_limit": "21-59",
+      "official_url": "https://trb.tn.gov.in"
+    },
+    {
+      "name": "TN TRB Graduate Teachers / B.T. Assistant",
+      "conducting_body": "TN TRB",
+      "qualification": "Undergraduate with B.Ed",
+      "age_limit": "21-53",
+      "official_url": "https://trb.tn.gov.in"
+    },
+    {
+      "name": "TN TET (Teacher Eligibility Test Paper 1 & 2)",
+      "conducting_body": "TN TRB",
+      "qualification": "D.El.Ed / B.Ed",
+      "age_limit": "18-59",
+      "official_url": "https://trb.tn.gov.in"
+    },
+    {
+      "name": "TN MRB Assistant Surgeon (General)",
+      "conducting_body": "TN MRB",
+      "qualification": "MBBS registered in TN",
+      "age_limit": "23-37",
+      "official_url": "https://mrb.tn.gov.in"
+    },
+    {
+      "name": "Tamil Nadu Co-operative Societies DRB Assistant Exam",
+      "conducting_body": "District Recruitment Bureau TN",
+      "qualification": "Undergraduate + Co-op training / B.Com",
+      "age_limit": "18-35",
+      "official_url": "https://drbchn.in"
+    },
+    {
+      "name": "TNUSRB Grade II Police Constables, Jail Warders & Firemen Common Recruitment Exam 2026",
+      "conducting_body": "Tamil Nadu Uniformed Services Recruitment Board (TNUSRB)",
+      "qualification": "SSLC (10th Pass)",
+      "age_limit": "18-26",
+      "official_url": "https://www.tnusrb.tn.gov.in"
+    },
+    {
+      "name": "TN TRB Secondary Grade Teachers (SGT) Recruitment Examination 2026",
+      "conducting_body": "Teachers Recruitment Board, Tamil Nadu (TRB)",
+      "qualification": "Diploma in Elementary Education (D.El.Ed) + TNTET Paper I Pass",
+      "age_limit": "18-53",
+      "official_url": "https://trb.tn.gov.in"
+    },
+    {
+      "name": "TN TRB Assistant Professor in Government Arts and Science Colleges 2026",
+      "conducting_body": "Teachers Recruitment Board, Tamil Nadu (TRB)",
+      "qualification": "Master Degree (55%) + NET / SLET / SET / Ph.D.",
+      "age_limit": "22-57",
+      "official_url": "https://trb.tn.gov.in"
+    },
+    {
+      "name": "TNTET - Tamil Nadu Teacher Eligibility Test (Paper I & Paper II) 2026",
+      "conducting_body": "Teachers Recruitment Board, Tamil Nadu (TRB)",
+      "qualification": "D.El.Ed (Paper I) / B.Ed with relevant degree (Paper II)",
+      "age_limit": "18-60",
+      "official_url": "https://trb.tn.gov.in"
+    },
+    {
+      "name": "TNPSC Combined Technical Services Examination (Diploma & Degree Level) 2026",
+      "conducting_body": "Tamil Nadu Public Service Commission (TNPSC)",
+      "qualification": "Diploma or B.E./B.Tech in relevant Engineering branch",
+      "age_limit": "18-34",
+      "official_url": "https://www.tnpsc.gov.in"
+    },
+    {
+      "name": "TN MRB Staff Nurse Recruitment Examination 2026",
+      "conducting_body": "Medical Services Recruitment Board, Tamil Nadu (MRB)",
+      "qualification": "Diploma in GNM or B.Sc. Nursing + TN Nurses Council Registration",
+      "age_limit": "18-42",
+      "official_url": "https://www.mrb.tn.gov.in"
+    }
+  ],
+  "tn_schemes_index": [
+    {
+      "name": "Kalaignar Magalir Urimai Thogai Thittam",
+      "department": "Special Programme Implementation Dept",
+      "benefits": "Rs. 1,000 / month DBT for women heads of family",
+      "income_limit": "Rs. 2.5 Lakhs",
+      "official_url": "https://kmut.tn.gov.in"
+    },
+    {
+      "name": "Pudhumai Penn Scheme",
+      "department": "Social Welfare & Women Empowerment",
+      "benefits": "Rs. 1,000 / month until college degree completion for girls from govt schools",
+      "income_limit": null,
+      "official_url": "https://penkalvi.tn.gov.in"
+    },
+    {
+      "name": "Tamil Pudhalvan Scheme",
+      "department": "Social Welfare & Women Empowerment",
+      "benefits": "Rs. 1,000 / month for higher education for boys from govt schools",
+      "income_limit": null,
+      "official_url": "https://tamilpudhalvan.tn.gov.in"
+    },
+    {
+      "name": "Chief Minister Comprehensive Health Insurance Scheme (CMCHIS)",
+      "department": "Health & Family Welfare",
+      "benefits": "Cashless hospitalization up to Rs. 5 Lakhs per family per year",
+      "income_limit": "Rs. 1.2 Lakhs",
+      "official_url": "https://cmchistn.com"
+    },
+    {
+      "name": "Naan Mudhalvan Skill Development Scheme",
+      "department": "Tamil Nadu Skill Development Corp (TNSDC)",
+      "benefits": "Free tech skills, certifications, and placement support",
+      "income_limit": null,
+      "official_url": "https://naanmudhalvan.tn.gov.in"
+    },
+    {
+      "name": "Kalaignar Kanavu Illam (Dream House Scheme)",
+      "department": "Rural Development & Panchayat Raj",
+      "benefits": "Grant up to Rs. 3.5 Lakhs for concrete houses with solar power",
+      "income_limit": "Rs. 1.2 Lakhs",
+      "official_url": "https://tnrd.tn.gov.in"
+    },
+    {
+      "name": "Chief Minister Uzhavar Pathukappu Thittam",
+      "department": "Revenue & Disaster Management",
+      "benefits": "Accident relief up to Rs. 1,00,000 + monthly pension for farmers",
+      "income_limit": "Rs. 1.2 Lakhs",
+      "official_url": "https://tn.gov.in/scheme/data_view/6812"
+    },
+    {
+      "name": "Post-Matric Scholarship Scheme (BC/MBC/SC/ST)",
+      "department": "BC, MBC & Adi Dravidar Welfare",
+      "benefits": "100% Tuition fee waiver and maintenance allowance",
+      "income_limit": "Rs. 2.5 Lakhs",
+      "official_url": "https://bcmbcmw.tn.gov.in"
+    },
+    {
+      "name": "Free Bus Travel for Women (Vidiyal Payanam)",
+      "department": "Transport Department",
+      "benefits": "100% free bus travel across all TN ordinary town buses",
+      "income_limit": null,
+      "official_url": "https://tnstc.in"
+    },
+    {
+      "name": "Dr. Muthulakshmi Reddy Maternity Benefit Scheme",
+      "department": "Health & Family Welfare",
+      "benefits": "Rs. 18,000 financial support + Nutrition kit for pregnant mothers",
+      "income_limit": null,
+      "official_url": "https://picme.tn.gov.in"
+    },
+    {
+      "name": "E.V.R. Maniammaiyar Ninaivu Marriage Assistance Scheme for Daughters of Poor Widows",
+      "department": "Department of Social Welfare & Women Empowerment, Government of Tamil Nadu",
+      "benefits": "Scheme I (Non-graduate): Rs.25,000 via ECS + 8 grams (1 sovereign) 22K gold coin for Thirumangalyam. Scheme II (Degree/Diploma): Rs.50,000 + 8 grams gold coin.",
+      "income_limit": "Rs. 72000",
+      "official_url": "https://tnsocialwelfare.tn.gov.in"
+    },
+    {
+      "name": "Annai Teresa Ninaivu Marriage Assistance Scheme for Orphan Girls",
+      "department": "Department of Social Welfare & Women Empowerment, Government of Tamil Nadu",
+      "benefits": "Scheme I: Rs.25,000 cash grant + 8g 22K gold coin. Scheme II (Graduates/Diploma): Rs.50,000 cash grant + 8g 22K gold coin.",
+      "income_limit": "None",
+      "official_url": "https://tnsocialwelfare.tn.gov.in"
+    },
+    {
+      "name": "Chief Minister's Girl Child Protection Scheme",
+      "department": "Department of Social Welfare & Women Empowerment, Government of Tamil Nadu",
+      "benefits": "Scheme I (One girl child): Rs.50,000 fixed deposit. Scheme II (Two girl children): Rs.25,000 fixed deposit each, maturing at age 18, plus annual educational grant of Rs.1,800 from Class 6 onwards.",
+      "income_limit": "Rs. 72000",
+      "official_url": "https://tnsocialwelfare.tn.gov.in"
+    },
+    {
+      "name": "Sathiyavani Muthu Ammaiyar Ninaivu Free Sewing Machine Scheme",
+      "department": "Department of Social Welfare & Women Empowerment, Government of Tamil Nadu",
+      "benefits": "Free motorized sewing machine with accessories and warranty to enable self-employment.",
+      "income_limit": "Rs. 72000",
+      "official_url": "https://tnsocialwelfare.tn.gov.in"
+    },
+    {
+      "name": "TAHDCO Entrepreneurship Support Scheme (CM-ARISE)",
+      "department": "Tamil Nadu Adi Dravidar Housing and Development Corporation (TAHDCO)",
+      "benefits": "Capital subsidy of 35% of the project cost up to Rs.3,50,000 + 6% interest subsidy on bank term loans.",
+      "income_limit": "Rs. 300000",
+      "official_url": "https://tahdco.tn.gov.in"
+    },
+    {
+      "name": "TAHDCO Fast Track Power Supply Scheme for SC/ST Farmers",
+      "department": "Tamil Nadu Adi Dravidar Housing and Development Corporation (TAHDCO)",
+      "benefits": "90% government subsidy on TANGEDCO power supply infrastructure charges; beneficiary pays only 10%.",
+      "income_limit": "Rs. 300000",
+      "official_url": "https://tahdco.tn.gov.in"
+    },
+    {
+      "name": "TAHDCO Financial Assistance for Higher Studies Abroad",
+      "department": "Tamil Nadu Adi Dravidar Housing and Development Corporation (TAHDCO)",
+      "benefits": "Financial assistance up to Rs.36,00,000 for the full degree program or total tuition fee reimbursement.",
+      "income_limit": "Rs. 800000",
+      "official_url": "https://tahdco.tn.gov.in"
+    },
+    {
+      "name": "Naan Mudhalvan All India Civil Services Free Coaching & Monthly Incentive Scheme",
+      "department": "Tamil Nadu Skill Development Corporation (TNSDC) & Anna Administrative Staff College",
+      "benefits": "Rs.7,500 monthly stipend for 10 months to 1,000 selected aspirants, plus Rs.25,000 one-time incentive on clearing the Preliminary examination.",
+      "income_limit": "None",
+      "official_url": "https://www.naanmudhalvan.tn.gov.in"
+    },
+    {
+      "name": "Thozhi Working Women Hostels Scheme",
+      "department": "Tamil Nadu Working Women Hostels Corporation Limited (TNWWHCL)",
+      "benefits": "Subsidized stay (monthly rent Rs.2,500 - Rs.4,000), Wi-Fi, biometric security, hygienic cafeteria, and power backup.",
+      "income_limit": "None",
+      "official_url": "https://thozhi.tn.gov.in"
+    }
+  ],
+  "tn_jobs_index": [
+    {
+      "title": "TANGEDCO / TNEB Assistant Engineer",
+      "organization": "TNEB / TANGEDCO",
+      "vacancies": 650,
+      "salary": "Rs. 39,800 - 1,26,500",
+      "qualification": "B.E. / B.Tech",
+      "official_url": "https://tangedco.org"
+    },
+    {
+      "title": "Tamil Nadu Co-operative Bank Assistant & Cashier",
+      "organization": "DRB / District Co-operative Banks",
+      "vacancies": 2345,
+      "salary": "Rs. 20,600 - 65,500",
+      "qualification": "Undergraduate",
+      "official_url": "https://drbchn.in"
+    },
+    {
+      "title": "Tamil Nadu Civil Supplies Corporation (TNCSC) Record Clerk",
+      "organization": "TNCSC",
+      "vacancies": 520,
+      "salary": "Rs. 19,500 - 62,000",
+      "qualification": "10th / 12th / Degree",
+      "official_url": "https://tncsc.tn.gov.in"
+    },
+    {
+      "title": "Aavin Factory Assistant & Technician",
+      "organization": "Aavin Tamil Nadu",
+      "vacancies": 412,
+      "salary": "Rs. 18,500 - 52,000",
+      "qualification": "10th / ITI / Degree",
+      "official_url": "https://aavin.tn.gov.in"
+    },
+    {
+      "title": "Tamil Nadu Police Constable Grade II",
+      "organization": "TNUSRB",
+      "vacancies": 3500,
+      "salary": "Rs. 18,200 - 52,900",
+      "qualification": "10th Pass",
+      "official_url": "https://tnusrb.tn.gov.in"
+    },
+    {
+      "title": "Tamil Nadu State Transport Corporation (TNSTC) Technical Staff",
+      "organization": "TNSTC",
+      "vacancies": 850,
+      "salary": "Rs. 18,000 - 56,000",
+      "qualification": "ITI / Diploma",
+      "official_url": "https://tnstc.in"
+    },
+    {
+      "title": "Assistant Engineer & Environmental Scientist",
+      "organization": "Tamil Nadu Pollution Control Board (TNPCB)",
+      "vacancies": 120,
+      "salary": "Rs.37,700 - Rs.1,19,500 (Level 20)",
+      "qualification": "Postgraduate (PG / Master Degree)",
+      "official_url": "https://tnpcb.gov.in"
+    },
+    {
+      "title": "Executive & Managerial Cadre (Technical, Marketing, Dairy)",
+      "organization": "Tamil Nadu Co-operative Milk Producers' Federation (AAVIN)",
+      "vacancies": 210,
+      "salary": "Rs.35,900 - Rs.1,13,500 (Pay Matrix Level 13)",
+      "qualification": "Undergraduate (UG / Bachelor Degree)",
+      "official_url": "https://aavin.tn.gov.in"
+    },
+    {
+      "title": "Assistant Engineer & Junior Engineer (Civil / Mechanical)",
+      "organization": "Tamil Nadu Water Supply and Drainage Board (TWAD Board)",
+      "vacancies": 185,
+      "salary": "Rs.39,800 - Rs.1,26,500 (Level 18)",
+      "qualification": "Undergraduate (UG / Bachelor Degree)",
+      "official_url": "https://www.twadboard.tn.gov.in"
+    },
+    {
+      "title": "Pharmacist & Lab Technician Grade II",
+      "organization": "Medical Services Recruitment Board (MRB) / Health & Family Welfare",
+      "vacancies": 420,
+      "salary": "Rs.35,400 - Rs.1,12,400 (Level 11)",
+      "qualification": "Diploma / Certification",
+      "official_url": "https://www.mrb.tn.gov.in"
+    },
+    {
+      "title": "Field Assistant & Wireman / Junior Assistant (Accounts)",
+      "organization": "Tamil Nadu Generation and Distribution Corporation (TANGEDCO)",
+      "vacancies": 850,
+      "salary": "Rs.19,500 - Rs.62,000 (Level 3)",
+      "qualification": "ITI (Industrial Training)",
+      "official_url": "https://www.tnebltd.gov.in"
+    }
+  ]
+}

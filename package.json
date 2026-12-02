@@ -1,0 +1,64 @@
+{
+  "name": "civora-desktop",
+  "version": "1.0.0",
+  "description": "Windows desktop edition of the Civora opportunity discovery platform.",
+  "main": "desktop/main.js",
+  "author": "Civora",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "backend:build": "python -m pip install pyinstaller && python -m pip install -r requirements.txt && python -m PyInstaller --noconfirm --clean --onedir --noupx --name CivoraBackend --distpath backend-dist --workpath .pyinstaller-work --specpath .pyinstaller-spec --hidden-import=pymysql --hidden-import=dotenv --hidden-import=cryptography --collect-submodules=cryptography civora/backend/server.py",
+    "dist": "npm run backend:build && electron-builder --win nsis",
+    "pack": "npm run backend:build && electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.20"
+  },
+  "build": {
+    "appId": "in.civora.desktop",
+    "productName": "Civora",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "civora",
+        "to": "civora",
+        "filter": [
+          "**/*",
+          "!backend/**",
+          "!.vscode/**",
+          "!RUN_APP.bat"
+        ]
+      },
+      {
+        "from": "civora/backend/database.json",
+        "to": "initial-database.json"
+      },
+      {
+        "from": "backend-dist/CivoraBackend",
+        "to": "backend",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

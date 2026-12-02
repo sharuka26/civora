@@ -1,0 +1,102 @@
+# ============================================================
+# Civora Desktop - .gitignore
+# Prevents secrets, live user databases, generated artifacts,
+# and sensitive personal data from being committed to source control.
+# ============================================================
+
+# --- Dependencies & build tooling ---
+node_modules/
+.pyinstaller-work/
+.pyinstaller-spec/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# --- Electron / release artifacts ---
+release/
+backend-dist/
+dist/
+build/
+*.asar
+
+# --- PyInstaller / packaging caches ---
+*.spec.bak
+.workdir/
+
+# --- Live runtime databases (contain real user PII) ---
+# civora.db is the ACTIVE SQLite database. It holds registered users,
+# sessions, documents, calendar, notifications, and aadhaar/PII.
+# It is created at runtime in the user app-data folder; never commit it.
+civora/backend/civora.db
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# --- Legacy / seed databases that contain real personal data ---
+# database.json is a dev-time seed copied into the user app-data folder
+# at first launch. It currently contains a real aadhaar number and real
+# PII. It is NOT safe to commit. It remains on disk for runtime use but
+# must be cleaned of PII before any public release.
+civora/backend/database.json
+initial-database.json
+
+# --- Document upload storage (created at runtime) ---
+civora/backend/uploads/
+uploads/
+
+# --- Environment & secrets ---
+.env
+.env.*
+!.env.example
+*.env.local
+*.env.production
+*.env.development
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+id_rsa*
+*.ppk
+
+# --- Logs & temp files ---
+*.log
+*.log.*
+logs/
+*.tmp
+*.bak
+*.orig
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- Editor / OS folders ---
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates.vsdx
+# Local backup and generated inventory
+Civora-Desktop-duplicate-backup/
+civora-file-list.txt
+# Android local build files
+**/.gradle/
+**/local.properties
+**/build/
+**/.kotlin/
+
+# Private backups and user data
+civora/backend/backups/
+civora/backend/csv_exports/users.csv
+
+# Local project backups
+Civora-Desktop-duplicate-backup/
+civora-file-list.txt
